@@ -5,7 +5,20 @@ Swipe left to go long, right to go short, or up to skip on Injective Mainnet.
 Tap a card to inspect its thesis, or hold it to open a contextual Signal AI
 discussion.
 
-## First-version scope
+## Game Lobby (`/`)
+
+The home page is a demo Game Lobby: a swipeable 3D carousel of the three
+arenas (Perp / Prediction / Meme), a demo portfolio summary, and Home /
+Positions / Stats / Me navigation. All lobby data is clearly labelled `DEMO`;
+nothing in the lobby or the arena placeholders connects a wallet or places an
+order. Code lives in `features/` (carousel math in
+`features/home/lib/carouselMath.ts`, gesture state machine in
+`features/home/hooks/useArenaCarousel.ts`). In-app routes are hash-based
+(`#/arena/perp`, `#/positions`, `#/stats`, `#/me`, `#/settings`).
+
+The live signal feed described below has moved to `/signals`.
+
+## Live signal feed (`/signals`) — first-version scope
 
 - Mobile-first card stack adapted from PaperSwipe
 - A fixed signal universe: META, NVDA, AAPL, TSLA, BTC, ETH, BNB, and INJ
@@ -43,9 +56,10 @@ Then open `http://localhost:3000`.
 ## Validation
 
 ```bash
-npm run build
-npm test
+npm run test:unit   # carousel + money unit tests (no build)
+npm test            # unit tests, build, server-render tests
 npx tsc --noEmit
+npm run lint
 ```
 
 `scripts/sync-news.mjs` refreshes the approved stock and crypto symbols from

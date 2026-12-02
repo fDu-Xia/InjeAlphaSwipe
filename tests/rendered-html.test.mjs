@@ -5,13 +5,13 @@ import { derivativeMarginFromChainMarginToFixed } from "@injectivelabs/sdk-ts/ut
 
 const templateRoot = new URL("../", import.meta.url);
 
-async function render() {
+async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
+    new Request(`http://localhost${path}`, {
       headers: { accept: "text/html", host: "localhost" },
     }),
     {
@@ -26,8 +26,28 @@ async function render() {
   );
 }
 
-test("server-renders the AlphaSwipe product shell", async () => {
-  const response = await render();
+test("server-renders the Game Lobby home", async () => {
+  const response = await render("/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /class="lobby"/);
+  assert.match(html, /CHOOSE YOUR ARENA/);
+  assert.match(html, /TOTAL BALANCE/);
+  assert.match(html, />DEMO</, "demo data must be labelled");
+  assert.match(html, /Swipe to switch modes/);
+  assert.match(html, /ENTER PERP/, "Perp is selected by default");
+  for (const tag of ["01 / PERP", "02 / PREDICTION", "03 / MEME"]) assert.match(html, new RegExp(tag));
+  for (const hint of ["SHORT", "LONG", "NO", "YES", "PASS", "BUY"]) assert.match(html, new RegExp(hint));
+  for (const tab of ["Home", "Positions", "Stats", "Me"]) assert.match(html, new RegExp(`<span>${tab}</span>`));
+  assert.match(html, /aria-current="page"/);
+  // Balance is loading on first paint: skeleton, never a fake $0.00.
+  assert.doesNotMatch(html, /\$0\.00/);
+  // The lobby is a demo: no wallet or order plumbing on the home page.
+  assert.doesNotMatch(html, /Phantom|Confirm in Phantom|Max notional/);
+});
+
+test("server-renders the live signal feed at /signals", async () => {
+  const response = await render("/signals");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
@@ -76,7 +96,7 @@ test("starter preview is removed and product assets are wired", async () => {
     envExample,
   ] =
     await Promise.all([
-      readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+      readFile(new URL("../app/signals/page.tsx", import.meta.url), "utf8"),
       readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
       readFile(new URL("../package.json", import.meta.url), "utf8"),
       readFile(new URL("../app/news-data.ts", import.meta.url), "utf8"),

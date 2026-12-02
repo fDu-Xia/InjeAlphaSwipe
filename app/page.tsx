@@ -1,5 +1,5 @@
-import { AlphaSwipeApp } from "./alpha-swipe-app";
+import { LobbyApp } from "@/features/app/LobbyApp";
 
 export default function Home() {
-  return <AlphaSwipeApp />;
+  return <LobbyApp />;
 }
