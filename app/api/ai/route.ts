@@ -7,6 +7,7 @@ import {
   type SignalResearch,
   type SignalSymbol,
 } from "../../news-data";
+import { clientIp, consumeAiQuota, isSameOrigin } from "../../../lib/ai-guard";
 
 const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
 const DEFAULT_OPENAI_MODEL = "gpt-5.6-sol";
@@ -30,7 +31,9 @@ type AiRequestBody = {
 type OpenAiResponsePayload = {
   output_text?: unknown;
   output?: Array<{
+    type?: unknown;
     content?: Array<{
+      type?: unknown;
       text?: unknown;
     }>;
   }>;
@@ -252,7 +255,9 @@ function extractAnswer(payload: OpenAiResponsePayload) {
 
   return (
     payload.output
-      ?.flatMap((item) => item.content ?? [])
+      ?.filter((item) => item.type === undefined || item.type === "message")
+      .flatMap((item) => item.content ?? [])
+      .filter((part) => part.type === undefined || part.type === "output_text")
       .map((part) => (typeof part.text === "string" ? part.text : ""))
       .join("")
       .trim() || ""
@@ -260,6 +265,13 @@ function extractAnswer(payload: OpenAiResponsePayload) {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) {
+    return Response.json(
+      { error: "Signal AI is only available from the AlphaSwipe app." },
+      { status: 403, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const [apiKey, configuredBaseUrl, configuredModel, configuredReasoningEffort] =
     await Promise.all([
       readRuntimeEnv("OPENAI_API_KEY"),
@@ -307,6 +319,14 @@ export async function POST(request: Request) {
     return Response.json(
       { error: "This signal is not in AlphaSwipe's supported market list." },
       { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const quotaError = consumeAiQuota(clientIp(request));
+  if (quotaError) {
+    return Response.json(
+      { error: quotaError },
+      { status: 429, headers: { "Cache-Control": "no-store" } },
     );
   }
 

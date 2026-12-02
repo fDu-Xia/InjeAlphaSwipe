@@ -9,7 +9,7 @@ const NEWS_CACHE_PATH = process.env.NEWS_CACHE_PATH
 const ANALYSIS_CACHE_PATH = process.env.NEWS_ANALYSIS_CACHE_PATH
   ? resolve(process.env.NEWS_ANALYSIS_CACHE_PATH)
   : resolve(PROJECT_ROOT, "data/.news-analysis-cache.json");
-const LOCAL_ENV_FILES = [".env.local", ".dev.vars"].map((name) =>
+const LOCAL_ENV_FILES = [".env.local", ".dev.vars", ".env"].map((name) =>
   resolve(PROJECT_ROOT, name),
 );
 
@@ -509,7 +509,9 @@ function extractResponsesText(payload) {
   }
   return (
     payload?.output
-      ?.flatMap((item) => item.content ?? [])
+      ?.filter((item) => item.type === undefined || item.type === "message")
+      .flatMap((item) => item.content ?? [])
+      .filter((part) => part.type === undefined || part.type === "output_text")
       .map((part) => (typeof part.text === "string" ? part.text : ""))
       .join("")
       .trim() || ""

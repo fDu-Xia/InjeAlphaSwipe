@@ -6,7 +6,7 @@ const PROJECT_ROOT = resolve(import.meta.dirname, "..");
 const CACHE_PATH = process.env.NEWS_CACHE_PATH
   ? resolve(process.env.NEWS_CACHE_PATH)
   : resolve(PROJECT_ROOT, "data/news-cache.json");
-const LOCAL_ENV_FILES = [".env.local", ".dev.vars"].map((name) =>
+const LOCAL_ENV_FILES = [".env.local", ".dev.vars", ".env"].map((name) =>
   resolve(PROJECT_ROOT, name),
 );
 
