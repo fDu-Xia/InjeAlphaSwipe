@@ -1,7 +1,7 @@
 import type { CSSProperties, MouseEvent, Ref } from "react";
 import { cardTransformCss, getCardTransform } from "../lib/carouselMath";
 import type { ArenaConfig } from "../types";
-import { ArenaArtwork } from "./ArenaArtwork";
+import { ArenaVersus } from "./ArenaVersus";
 
 export type ArenaCardRole = "center" | "side" | "hidden";
 
@@ -11,20 +11,19 @@ interface ArenaCardProps {
   initialOffset: number;
   role: ArenaCardRole;
   modeCount: number;
-  uid: string;
   cardRef: Ref<HTMLButtonElement>;
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-/** One skeleton for all three arenas: colour, artwork and copy come from config. */
-export function ArenaCard({ config, initialOffset, role, modeCount, uid, cardRef, onClick }: ArenaCardProps) {
+/** One skeleton for all three arenas: the name, the line and the decision come from config. */
+export function ArenaCard({ config, initialOffset, role, modeCount, cardRef, onClick }: ArenaCardProps) {
   // Render-time style is only a first-paint fallback (SSR / new window nodes);
   // the carousel overwrites it in a layout effect from the live position.
   const t = getCardTransform(initialOffset);
   const style = {
-    "--accent": config.accent,
+    "--dim": t.dim,
     transform: cardTransformCss(t),
-    opacity: t.opacity,
+    opacity: t.surfaceOpacity,
     zIndex: t.zIndex,
     visibility: t.opacity < 0.01 ? "hidden" : "visible",
   } as CSSProperties;
@@ -48,23 +47,13 @@ export function ArenaCard({ config, initialOffset, role, modeCount, uid, cardRef
       tabIndex={role === "center" ? 0 : -1}
       onClick={onClick}
     >
-      <span className="arena-card-glow" aria-hidden="true" />
-      <span className="arena-card-tag" aria-hidden="true">
-        {config.tag}
-      </span>
-      <span className="arena-card-art" aria-hidden="true">
-        <ArenaArtwork artwork={config.artwork} uid={uid} />
-      </span>
       <span className="arena-card-copy" aria-hidden="true">
-        <span className="arena-card-title">{config.label.toUpperCase()}</span>
+        <span className="arena-card-title">{config.label}</span>
         <span className="arena-card-headline">{config.headline}</span>
         <span className="arena-card-description">{config.description}</span>
       </span>
-      <span className="arena-card-hint" aria-hidden="true">
-        <span>← {config.leftAction}</span>
-        <span className="arena-card-hint-dot">·</span>
-        <span>{config.rightAction} →</span>
-      </span>
+      <ArenaVersus config={config} className="arena-card-versus" />
+      <span className="arena-card-dim" aria-hidden="true" />
     </button>
   );
 }

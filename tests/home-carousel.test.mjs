@@ -3,8 +3,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   GESTURE,
-  ambientOpacity,
-  circularDelta,
   dragPosition,
   easeOutBack,
   getCardTransform,
@@ -17,6 +15,7 @@ import {
 } from "../features/home/lib/carouselMath.ts";
 import {
   directionOf,
+  formatAmount,
   formatSignedPercent,
   formatSignedUsd,
   formatUsd,
@@ -122,16 +121,15 @@ test("card transforms match the spec at rest positions", () => {
   assert.equal(hidden.opacity, 0);
   assert.equal(hidden.interactive, false);
   assert.equal(getCardTransform(1.5).opacity, 0);
+  // Cards within one step are painted solid; the fade is an inner dim layer.
+  assert.equal(centre.surfaceOpacity, 1);
+  assert.equal(centre.dim, 0);
+  assert.equal(left.surfaceOpacity, 1);
+  assert.ok(Math.abs(left.dim - 0.35) < 1e-9);
+  assert.equal(getCardTransform(0.5).surfaceOpacity, 1, "no see-through mid-drag");
+  assert.equal(getCardTransform(1.5).surfaceOpacity, 0);
   // Reduced motion removes 3D rotation.
   assert.equal(getCardTransform(-1, true).rotateY, 0);
-});
-
-test("ambient layers cross-fade continuously and wrap", () => {
-  assert.equal(ambientOpacity(0, 0), 1);
-  assert.equal(ambientOpacity(0.5, 0), 0.5);
-  assert.equal(ambientOpacity(0.5, 1), 0.5);
-  assert.equal(ambientOpacity(-0.25, 2), 0.25);
-  assert.equal(circularDelta(2.9, 0), 0.10000000000000009);
 });
 
 test("settle easing ends exactly at the target with a slight overshoot", () => {
@@ -144,6 +142,9 @@ test("settle easing ends exactly at the target with a slight overshoot", () => {
 
 test("money formatting uses decimal strings and never fakes zero", () => {
   assert.equal(formatUsd("2486.8"), "$2,486.80");
+  assert.equal(formatAmount("2486.8"), "2,486.80");
+  assert.equal(formatAmount("-12"), "−12.00");
+  assert.equal(formatAmount(null), "—");
   assert.equal(formatUsd("1234567.005"), "$1,234,567.01");
   assert.equal(formatUsd(null), "—");
   assert.equal(formatUsd("not-a-number"), "—");

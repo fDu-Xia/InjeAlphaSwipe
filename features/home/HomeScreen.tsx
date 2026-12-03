@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback } from "react";
-import { ArenaAmbientBackground } from "./components/ArenaAmbientBackground";
 import { ArenaCarousel } from "./components/ArenaCarousel";
 import { ArenaCTA } from "./components/ArenaCTA";
 import { ArenaPagination } from "./components/ArenaPagination";
@@ -46,7 +45,6 @@ export function HomeScreen(props: HomeScreenProps) {
 
   return (
     <div className="home-screen" data-intro={props.playIntro ? "true" : undefined}>
-      <ArenaAmbientBackground initialModeIndex={props.initialModeIndex} registerLayer={carousel.registerAmbient} />
       <div className="home-intro-a">
         <HomeHeader onSettings={props.onOpenSettings} onProfile={props.onOpenProfile} />
         <PortfolioSummaryCard
@@ -57,15 +55,11 @@ export function HomeScreen(props: HomeScreenProps) {
           onOpenStats={props.onOpenStats}
         />
       </div>
-      <h1 className="arena-heading">CHOOSE YOUR ARENA</h1>
+      <h1 className="arena-heading">Choose your arena</h1>
       <div className="home-intro-b">
         <ArenaCarousel carousel={carousel} onEnter={enter} />
       </div>
-      <ArenaPagination
-        activeModeIndex={carousel.activeModeIndex}
-        onSelect={carousel.selectMode}
-        onStep={carousel.step}
-      />
+      <ArenaPagination activeModeIndex={carousel.activeModeIndex} onSelect={carousel.selectMode} />
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {`${activeConfig.label}, ${activeConfig.index + 1} of ${ARENA_MODES.length} selected`}
       </p>

@@ -120,11 +120,6 @@ export function nearestLogicalFor(from: number, modeIndex: number): number {
   return from + d;
 }
 
-/** Signed circular distance in (-n/2, n/2] from `position` to `index`. */
-export function circularDelta(position: number, index: number, n = MODE_COUNT): number {
-  return mod(index - position + n / 2, n) - n / 2;
-}
-
 function interpolate(value: number, stops: readonly number[], outputs: readonly number[]): number {
   if (value <= stops[0]) return outputs[0];
   for (let i = 1; i < stops.length; i++) {
@@ -155,6 +150,14 @@ export interface CardTransform {
   opacity: number;
   zIndex: number;
   interactive: boolean;
+  /**
+   * How the visual `opacity` is actually painted: the card stays solid up to
+   * one step out (so overlapping cards never show through each other) and a
+   * paper-coloured dim layer inside it supplies the fade; past one step the
+   * card itself fades out.
+   */
+  surfaceOpacity: number;
+  dim: number;
 }
 
 export function getCardTransform(offset: number, reducedMotion = false): CardTransform {
@@ -170,6 +173,8 @@ export function getCardTransform(offset: number, reducedMotion = false): CardTra
     opacity: interpolate(abs, OPACITY_STOPS, OPACITY),
     zIndex: Math.max(1, Math.round(300 - abs * 100)),
     interactive: abs < 1.25,
+    surfaceOpacity: abs <= 1 ? 1 : interpolate(abs, OPACITY_STOPS, OPACITY) / OPACITY[2],
+    dim: 1 - interpolate(Math.min(abs, 1), OPACITY_STOPS, OPACITY),
   };
 }
 
@@ -179,11 +184,6 @@ export function cardTransformCss(t: CardTransform): string {
     `translate3d(${(t.xRatio * 100 - 50).toFixed(3)}%, calc(-50% + ${t.y.toFixed(2)}px), 0) ` +
     `rotateY(${t.rotateY.toFixed(2)}deg) scale(${t.scale.toFixed(4)})`
   );
-}
-
-/** Opacity of each mode's ambient background layer for a given position. */
-export function ambientOpacity(position: number, modeIndex: number): number {
-  return Math.max(0, 1 - Math.abs(circularDelta(position, modeIndex)));
 }
 
 export function easeOutBack(t: number, overshoot: number = SETTLE.overshoot): number {

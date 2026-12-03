@@ -3,7 +3,6 @@ export type ArenaMode = "perp" | "prediction" | "meme";
 export interface ArenaConfig {
   id: ArenaMode;
   index: number;
-  tag: string;
   label: string;
   headline: string;
   description: string;

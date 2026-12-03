@@ -37,6 +37,14 @@ export function formatUsd(value: string | null | undefined): string {
   return `${parsed.negative ? "−" : ""}$${groupThousands(parsed.integer)}.${parsed.fraction}`;
 }
 
+/** "2486.8" → "2,486.80": the amount alone, for when the currency is named in the label. */
+export function formatAmount(value: string | null | undefined): string {
+  if (value == null) return "—";
+  const parsed = parseDecimal(value);
+  if (!parsed) return "—";
+  return `${parsed.negative ? "−" : ""}${groupThousands(parsed.integer)}.${parsed.fraction}`;
+}
+
 /** "126.4" → "+$126.40"; "-12" → "−$12.00". */
 export function formatSignedUsd(value: string | null | undefined): string {
   if (value == null) return "—";

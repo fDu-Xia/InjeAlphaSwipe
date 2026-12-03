@@ -1,5 +1,5 @@
-import { ArrowUpRight, Eye, EyeOff, Minus, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
-import { directionOf, formatSignedPercent, formatSignedUsd, formatUsd } from "../lib/money";
+import { ArrowUpRight, Eye, EyeOff, RefreshCw } from "lucide-react";
+import { directionOf, formatAmount, formatSignedPercent, formatSignedUsd, formatUsd } from "../lib/money";
 import type { PortfolioState } from "../types";
 
 interface PortfolioSummaryProps {
@@ -18,10 +18,10 @@ export function PortfolioSummaryCard({ state, hidden, onToggleHidden, onRetry, o
   return (
     <section className="portfolio" aria-label="Portfolio overview">
       <div className="portfolio-top">
-        <span className="portfolio-label">TOTAL BALANCE</span>
+        <span className="portfolio-label">Total balance (USD)</span>
         {isDemo ? (
-          <span className="demo-badge" title="Simulated data — not a real account">
-            DEMO
+          <span className="demo-badge" title="Simulated data, not a real account">
+            Demo
           </span>
         ) : null}
         <button
@@ -66,7 +66,6 @@ function PortfolioValues({
 }) {
   const { data } = state;
   const direction = directionOf(data.dayPnl);
-  const DirectionIcon = direction === "up" ? TrendingUp : direction === "down" ? TrendingDown : Minus;
   const pnlText =
     data.dayPnl == null
       ? "— today"
@@ -78,16 +77,13 @@ function PortfolioValues({
   return (
     <button type="button" className="portfolio-body portfolio-link" aria-label={accessibleLabel} onClick={onOpenStats}>
       <span className="portfolio-amount" aria-hidden="true">
-        {hidden ? HIDDEN_MASK : formatUsd(data.totalEquity)}
+        {hidden ? HIDDEN_MASK : formatAmount(data.totalEquity)}
       </span>
       <span className="portfolio-pnl" data-direction={hidden ? "unknown" : direction} aria-hidden="true">
         {hidden ? (
           <span>{HIDDEN_MASK} today</span>
         ) : (
-          <>
-            <DirectionIcon />
-            <span>{pnlText}</span>
-          </>
+          <span>{pnlText}</span>
         )}
       </span>
       <span className="portfolio-go" aria-hidden="true">

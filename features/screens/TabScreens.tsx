@@ -39,7 +39,7 @@ export function StatsScreen({ portfolio, hidden }: { portfolio: PortfolioState; 
   ];
   return (
     <div className="tab-screen">
-      <ScreenHeader title="Stats" trailing={<span className="demo-badge">DEMO</span>} />
+      <ScreenHeader title="Stats" trailing={<span className="demo-badge">Demo</span>} />
       <div className="metric-grid">
         {metrics.map((m) => (
           <div key={m.label} className="metric">
@@ -67,7 +67,8 @@ export function MeScreen({ onOpenSettings }: { onOpenSettings: () => void }) {
         <div>
           <p className="profile-name">{DEMO_PROFILE.name}</p>
           <p className="profile-handle">
-            {DEMO_PROFILE.handle} · <span className="demo-badge">DEMO</span>
+            <span>{DEMO_PROFILE.handle}</span>
+            <span className="demo-badge">Demo</span>
           </p>
         </div>
       </section>

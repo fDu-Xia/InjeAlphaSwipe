@@ -31,12 +31,14 @@ test("server-renders the Game Lobby home", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /class="lobby"/);
-  assert.match(html, /CHOOSE YOUR ARENA/);
-  assert.match(html, /TOTAL BALANCE/);
-  assert.match(html, />DEMO</, "demo data must be labelled");
+  assert.match(html, /Choose your arena/);
+  assert.match(html, /Total balance/);
+  assert.match(html, />\s*Demo\s*</, "demo data must be labelled");
   assert.match(html, /Swipe to switch modes/);
-  assert.match(html, /ENTER PERP/, "Perp is selected by default");
-  for (const tag of ["01 / PERP", "02 / PREDICTION", "03 / MEME"]) assert.match(html, new RegExp(tag));
+  assert.match(html, /Enter Perp/, "Perp is selected by default");
+  for (const mode of ["Perp", "Prediction", "Meme"]) assert.match(html, new RegExp(`class="arena-segment"[^>]*>${mode}<`));
+  // Hallmark floor: no ordinal eyebrows, no tracked-caps labels, no dot-joined hints.
+  assert.doesNotMatch(html, /01 \/ PERP|TOTAL BALANCE| · LONG/);
   for (const hint of ["SHORT", "LONG", "NO", "YES", "PASS", "BUY"]) assert.match(html, new RegExp(hint));
   for (const tab of ["Home", "Positions", "Stats", "Me"]) assert.match(html, new RegExp(`<span>${tab}</span>`));
   assert.match(html, /aria-current="page"/);

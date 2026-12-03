@@ -59,7 +59,6 @@ export function ArenaCarousel({ carousel, onEnter }: ArenaCarouselProps) {
             initialOffset={logical - windowCenter}
             role={role}
             modeCount={modeCount}
-            uid={`arena-${logical < 0 ? `n${-logical}` : logical}`}
             cardRef={carousel.registerCard(logical)}
             onClick={(event) => {
               if (carousel.shouldIgnoreClick(event)) return;

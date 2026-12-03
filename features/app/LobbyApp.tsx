@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { HomeScreen } from "../home/HomeScreen";
-import { ARENA_MODES, getArenaConfig } from "../home/config/arenaModes";
+import { getArenaConfig } from "../home/config/arenaModes";
 import { usePreferences } from "../home/hooks/usePreferences";
 import { useReducedMotion, useSystemReducedMotion } from "../home/hooks/useReducedMotion";
 import { loadDemoPortfolio } from "../home/mocks/portfolio";
@@ -142,15 +142,21 @@ export function LobbyApp() {
     [navigate],
   );
 
-  const accent = ARENA_MODES[homeModeIndex].accent;
-
   return (
     <div
       className="lobby"
       data-motion={reducedMotion ? "reduced" : "full"}
       data-paused={pageHidden ? "true" : undefined}
-      style={{ ["--mode-accent" as string]: accent }}
     >
+      {/* React hoists this into <head>; the faces only load where the lobby renders. */}
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      {/* App Router, not pages/_document: React 19 hoists this stylesheet link into <head>. */}
+      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bungee&family=Chivo:wght@400;700;900&family=Silkscreen:wght@400&display=swap"
+        precedence="default"
+      />
       <div className="lobby-column">
         <main className="lobby-main" data-route={route.name}>
           {route.name === "home" ? (

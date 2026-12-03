@@ -13,7 +13,6 @@ import {
   DRAG_SPACING_RATIO,
   MODE_COUNT,
   SETTLE,
-  ambientOpacity,
   cardTransformCss,
   dragPosition,
   easeOutBack,
@@ -76,7 +75,6 @@ export function useArenaCarousel(options: UseArenaCarouselOptions) {
   const [active, setActive] = useState(initialLogical);
 
   const cardsRef = useRef(new Map<number, HTMLElement>());
-  const ambientRef = useRef<(HTMLElement | null)[]>([]);
   const applyFrameRef = useRef(0);
   const animFrameRef = useRef(0);
   const dragRef = useRef<DragState | null>(null);
@@ -90,13 +88,11 @@ export function useArenaCarousel(options: UseArenaCarouselOptions) {
     cardsRef.current.forEach((el, logical) => {
       const t = getCardTransform(logical - position, reduced);
       el.style.transform = cardTransformCss(t);
-      el.style.opacity = t.opacity.toFixed(3);
+      el.style.opacity = t.surfaceOpacity.toFixed(3);
+      el.style.setProperty("--dim", t.dim.toFixed(3));
       el.style.zIndex = String(t.zIndex);
       el.style.pointerEvents = t.interactive ? "auto" : "none";
       el.style.visibility = t.opacity < 0.01 ? "hidden" : "visible";
-    });
-    ambientRef.current.forEach((el, modeIndex) => {
-      if (el) el.style.opacity = ambientOpacity(position, modeIndex).toFixed(3);
     });
     const center = Math.round(position);
     if (center !== windowCenterRef.current) {
@@ -350,13 +346,6 @@ export function useArenaCarousel(options: UseArenaCarouselOptions) {
     [],
   );
 
-  const registerAmbient = useCallback(
-    (modeIndex: number) => (el: HTMLElement | null) => {
-      ambientRef.current[modeIndex] = el;
-    },
-    [],
-  );
-
   return {
     windowCenter,
     active,
@@ -364,7 +353,6 @@ export function useArenaCarousel(options: UseArenaCarouselOptions) {
     modeCount: MODE_COUNT,
     onPointerDown,
     registerCard,
-    registerAmbient,
     select,
     step,
     selectMode,
