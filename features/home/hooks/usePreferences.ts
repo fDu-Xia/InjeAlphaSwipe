@@ -3,12 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 import type { HomePreferences } from "../types";
 
-const STORAGE_KEY = "alphaswipe.lobby.preferences.v1";
+/** Also read by the pre-paint theme script in app/layout.tsx; keep them in sync. */
+export const PREFERENCES_STORAGE_KEY = "alphaswipe.lobby.preferences.v1";
+const STORAGE_KEY = PREFERENCES_STORAGE_KEY;
 
 export const DEFAULT_PREFERENCES: HomePreferences = {
   hideBalance: false,
   hapticsEnabled: true,
   motion: "system",
+  theme: "dark",
 };
 
 function readStored(): HomePreferences {
@@ -21,6 +24,7 @@ function readStored(): HomePreferences {
       hapticsEnabled:
         typeof parsed.hapticsEnabled === "boolean" ? parsed.hapticsEnabled : DEFAULT_PREFERENCES.hapticsEnabled,
       motion: parsed.motion === "reduced" ? "reduced" : "system",
+      theme: parsed.theme === "light" || parsed.theme === "system" ? parsed.theme : DEFAULT_PREFERENCES.theme,
     };
   } catch {
     return DEFAULT_PREFERENCES;
@@ -52,5 +56,5 @@ export function usePreferences() {
     setPreferences((prev) => ({ ...prev, ...patch }));
   }, []);
 
-  return [preferences, update] as const;
+  return [preferences, update, hydrated] as const;
 }

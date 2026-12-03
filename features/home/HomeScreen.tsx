@@ -8,12 +8,14 @@ import { HomeHeader } from "./components/HomeHeader";
 import { PortfolioSummaryCard } from "./components/PortfolioSummary";
 import { ARENA_MODES } from "./config/arenaModes";
 import { useArenaCarousel } from "./hooks/useArenaCarousel";
-import type { ArenaMode, HomePreferences, PortfolioState } from "./types";
+import type { ArenaMode, HomePreferences, PortfolioState, ResolvedTheme } from "./types";
 
 interface HomeScreenProps {
   initialModeIndex: number;
   playIntro: boolean;
   preferences: HomePreferences;
+  theme: ResolvedTheme;
+  onToggleTheme: () => void;
   reducedMotion: boolean;
   portfolio: PortfolioState;
   onModeCommit: (modeIndex: number) => void;
@@ -46,7 +48,12 @@ export function HomeScreen(props: HomeScreenProps) {
   return (
     <div className="home-screen" data-intro={props.playIntro ? "true" : undefined}>
       <div className="home-intro-a">
-        <HomeHeader onSettings={props.onOpenSettings} onProfile={props.onOpenProfile} />
+        <HomeHeader
+          theme={props.theme}
+          onToggleTheme={props.onToggleTheme}
+          onSettings={props.onOpenSettings}
+          onProfile={props.onOpenProfile}
+        />
         <PortfolioSummaryCard
           state={props.portfolio}
           hidden={props.preferences.hideBalance}

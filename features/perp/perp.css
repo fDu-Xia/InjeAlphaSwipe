@@ -45,8 +45,8 @@
 }
 
 .perp-wallet-chip[data-connected] {
-  border-color: var(--color-accent-2);
-  color: var(--color-accent-2);
+  border-color: var(--color-accent-2-text);
+  color: var(--color-accent-2-text);
 }
 
 .perp-tabs {
@@ -202,8 +202,8 @@
 }
 
 .sig-impact[data-impact="high"] {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--color-accent-text);
+  color: var(--color-accent-text);
 }
 
 .sig-market {
@@ -243,7 +243,7 @@
   font-size: var(--text-2xl);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
 }
 
 .sig-confidence-label {
@@ -326,7 +326,7 @@
 .sig-stamp[data-stamp="long"] {
   top: var(--space-xl);
   left: var(--space-md);
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
   rotate: -10deg;
   opacity: clamp(0, calc(var(--sx) / 90), 1);
 }
@@ -334,7 +334,7 @@
 .sig-stamp[data-stamp="short"] {
   top: var(--space-xl);
   right: var(--space-md);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   rotate: 10deg;
   opacity: clamp(0, calc(var(--sx) / -90), 1);
 }
@@ -386,11 +386,11 @@
 }
 
 .dossier-verdict[data-direction="long"] .dossier-verdict-label {
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
 }
 
 .dossier-verdict[data-direction="short"] .dossier-verdict-label {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .dossier-verdict-meta {
@@ -675,11 +675,11 @@
 }
 
 .perp-position[data-side="long"] .perp-side {
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
 }
 
 .perp-position[data-side="short"] .perp-side {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .perp-position-name {
@@ -769,7 +769,7 @@
   min-height: 44px;
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
 }
 
 .lobby .perp-link svg {
@@ -815,7 +815,7 @@
 
 .perp-range-figure {
   font-family: var(--font-outlier);
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
 }
 
 .lobby input[type="range"] {
@@ -823,7 +823,7 @@
   width: 100%;
   height: 32px;
   margin: var(--space-2xs) 0 0;
-  accent-color: var(--color-accent-2);
+  accent-color: var(--color-accent-2-text);
   background: transparent;
 }
 
@@ -851,7 +851,7 @@
   background: var(--color-paper);
   border-top: var(--rule-bar) solid var(--color-ink);
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  box-shadow: 0 -6px 0 var(--color-accent-2);
+  box-shadow: 0 -6px 0 var(--color-pop);
   animation: lb-rise var(--dur-short) var(--ease-out) both;
 }
 
@@ -869,11 +869,11 @@
 }
 
 .ticket[data-side="long"] .ticket-title {
-  color: var(--color-accent-2);
+  color: var(--color-accent-2-text);
 }
 
 .ticket[data-side="short"] .ticket-title {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .ticket-sub {
@@ -974,7 +974,7 @@
 
 .ticket-go:active:not(:disabled) {
   translate: 4px 4px;
-  box-shadow: 2px 2px 0 var(--color-accent-2);
+  box-shadow: 2px 2px 0 var(--color-pop);
 }
 
 :where(.lobby) .ticket-go:disabled {

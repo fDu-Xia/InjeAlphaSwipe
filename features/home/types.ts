@@ -28,7 +28,12 @@ export interface HomePreferences {
   hideBalance: boolean;
   hapticsEnabled: boolean;
   motion: "system" | "reduced";
+  /** "system" follows the OS light/dark setting. */
+  theme: ThemePreference;
 }
+
+export type ThemePreference = "dark" | "light" | "system";
+export type ResolvedTheme = "dark" | "light";
 
 export interface EventPreview {
   id: string;

@@ -32,16 +32,50 @@
   --color-crt-b: oklch(60% 0.24 265);
   --color-crt-c: oklch(78% 0.14 200);
   --color-shade: oklch(8% 0.02 315);
+  /* Role tokens: an accent used as text, and the hard offset shadow. In the dark
+     theme they are the accents themselves; the light theme deepens them. */
+  --color-accent-text: var(--color-accent);
+  --color-accent-2-text: var(--color-accent-2);
+  --color-pop: var(--color-accent-2);
+  --grille-shade: 22%;
   --font-display: "Bungee", "Impact", sans-serif;
   --font-body: "Chivo", ui-sans-serif, sans-serif;
   --font-outlier: "Silkscreen", monospace;
   --radius-card: 4px;
   --radius-pill: 0;
-  --shadow-card: 6px 6px 0 var(--color-accent-2);
+  --shadow-card: 6px 6px 0 var(--color-pop);
   --tracking-display: 0;
 }
-:root {
+
+/* Arcade, daylight: the cabinet manual. Cream paper, purple-black ink; ember and
+   acid stay as fills (dark ink sits on both), and darken where they become text.
+   Hard shadows go to ink, since acid on cream has no edge. Set by LobbyApp (and the
+   pre-paint script in app/layout.tsx) as <html data-theme="light">. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: oklch(97% 0.014 90);
+  --color-paper-2: oklch(93.5% 0.02 88);
+  --color-paper-3: oklch(89.5% 0.026 86);
+  --color-ink: oklch(22% 0.06 312);
+  --color-ink-2: oklch(33% 0.05 312);
+  --color-muted: oklch(47% 0.04 312);
+  --color-rule: oklch(80% 0.035 312);
+  --color-accent: oklch(66% 0.215 40);
+  --color-accent-2: oklch(88% 0.195 115);
+  --color-accent-ink: oklch(18% 0.05 312);
+  --color-accent-text: oklch(54% 0.2 38);
+  --color-accent-2-text: oklch(48% 0.13 135);
+  --color-pop: oklch(22% 0.06 312);
+  --color-focus: oklch(50% 0.22 290);
+  --color-success: oklch(50% 0.14 150);
+  --color-error: oklch(53% 0.2 27);
+  --color-shade: oklch(25% 0.05 312);
+  --grille-shade: 7%;
+}
+:root:not([data-theme="light"]) {
   color-scheme: dark;
+}
+:root {
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;

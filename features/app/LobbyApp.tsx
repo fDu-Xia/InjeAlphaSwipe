@@ -5,6 +5,7 @@ import { HomeScreen } from "../home/HomeScreen";
 import { getArenaConfig } from "../home/config/arenaModes";
 import { usePreferences } from "../home/hooks/usePreferences";
 import { useReducedMotion, useSystemReducedMotion } from "../home/hooks/useReducedMotion";
+import { useTheme } from "../home/hooks/useTheme";
 import { loadDemoPortfolio } from "../home/mocks/portfolio";
 import type { ArenaMode, PortfolioState } from "../home/types";
 import { PerpArena } from "../perp/PerpArena";
@@ -60,9 +61,10 @@ export function LobbyApp() {
   const route = parseHash(hash);
   const pageHidden = useSyncExternalStore(subscribeVisibility, () => document.hidden, () => false);
 
-  const [preferences, updatePreferences] = usePreferences();
+  const [preferences, updatePreferences, preferencesReady] = usePreferences();
   const reducedMotion = useReducedMotion(preferences.motion);
   const systemReducedMotion = useSystemReducedMotion();
+  const theme = useTheme(preferences.theme, preferencesReady);
 
   // Selected mode lives above HomeScreen so returning from an arena restores it.
   const [homeModeIndex, setHomeModeIndex] = useState(0);
@@ -166,6 +168,8 @@ export function LobbyApp() {
               initialModeIndex={homeModeIndex}
               playIntro={!introPlayed}
               preferences={preferences}
+              theme={theme}
+              onToggleTheme={() => updatePreferences({ theme: theme === "dark" ? "light" : "dark" })}
               reducedMotion={reducedMotion}
               portfolio={portfolio}
               onModeCommit={setHomeModeIndex}
