@@ -8,6 +8,7 @@ import { useReducedMotion, useSystemReducedMotion } from "../home/hooks/useReduc
 import { useTheme } from "../home/hooks/useTheme";
 import { loadDemoPortfolio } from "../home/mocks/portfolio";
 import type { ArenaMode, PortfolioState } from "../home/types";
+import { MemeArena } from "../meme/MemeArena";
 import { PerpArena } from "../perp/PerpArena";
 import { ArenaPlaceholder } from "../screens/ArenaPlaceholder";
 import { SettingsScreen } from "../screens/SettingsScreen";
@@ -187,6 +188,8 @@ export function LobbyApp() {
               hapticsEnabled={preferences.hapticsEnabled}
               onBack={back}
             />
+          ) : route.name === "arena" && route.mode === "meme" ? (
+            <MemeArena key="meme" reducedMotion={reducedMotion} onBack={back} />
           ) : route.name === "arena" ? (
             <ArenaPlaceholder key={route.mode} mode={route.mode} onBack={back} />
           ) : route.name === "positions" ? (

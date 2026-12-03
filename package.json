@@ -12,9 +12,10 @@
     "prestart": "node scripts/sync-news.mjs --if-missing && node scripts/enrich-news.mjs --if-missing",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "news:sync": "node scripts/sync-news.mjs && node scripts/enrich-news.mjs",
+    "memes:sync": "node scripts/sync-memes.mjs",
     "news:refresh": "node scripts/sync-news.mjs --refresh && node scripts/enrich-news.mjs --refresh",
     "test": "npm run test:unit && npm run build && node --test tests/rendered-html.test.mjs",
-    "test:unit": "node --experimental-strip-types --no-warnings --test tests/home-carousel.test.mjs tests/perp-deck.test.mjs",
+    "test:unit": "node --experimental-strip-types --no-warnings --test tests/home-carousel.test.mjs tests/perp-deck.test.mjs tests/meme-feed.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },

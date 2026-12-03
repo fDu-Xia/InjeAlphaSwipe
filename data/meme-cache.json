@@ -1,0 +1,103 @@
+{
+  "source": "seed",
+  "note": "Bundled demo snapshot of leading Injective meme tokens. Run `npm run memes:sync` to refresh from DexScreener's public API.",
+  "fetchedAt": "2026-12-03T00:00:00.000Z",
+  "tokens": [
+    {
+      "symbol": "NINJA",
+      "name": "Dog Wif Nunchucks",
+      "dex": "Helix",
+      "priceUsd": 0.01234,
+      "changes": { "m5": 0.4, "h1": 2.1, "h6": 7.2, "h24": 18.4 },
+      "marketCapUsd": 12340000,
+      "liquidityUsd": 1120000,
+      "volume24hUsd": 418000,
+      "txns24h": { "buys": 1284, "sells": 903 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "SHROOM",
+      "name": "Shroomin",
+      "dex": "DojoSwap",
+      "priceUsd": 0.004417,
+      "changes": { "m5": 1.8, "h1": 9.6, "h6": 21.3, "h24": 42.7 },
+      "marketCapUsd": 3210000,
+      "liquidityUsd": 386000,
+      "volume24hUsd": 512000,
+      "txns24h": { "buys": 2210, "sells": 1376 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "KIRA",
+      "name": "Kira the Injective Cat",
+      "dex": "Helix",
+      "priceUsd": 0.004102,
+      "changes": { "m5": -0.2, "h1": -1.1, "h6": -3.9, "h24": -6.3 },
+      "marketCapUsd": 4100000,
+      "liquidityUsd": 512000,
+      "volume24hUsd": 96000,
+      "txns24h": { "buys": 402, "sells": 477 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "QUNT",
+      "name": "Injective Quants",
+      "dex": "Helix",
+      "priceUsd": 0.02618,
+      "changes": { "m5": 0.1, "h1": 0.8, "h6": 2.4, "h24": 5.1 },
+      "marketCapUsd": 2620000,
+      "liquidityUsd": 298000,
+      "volume24hUsd": 74000,
+      "txns24h": { "buys": 311, "sells": 268 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "PING",
+      "name": "Pinging",
+      "dex": "DojoSwap",
+      "priceUsd": 0.0001836,
+      "changes": { "m5": -0.6, "h1": -2.8, "h6": -8.1, "h24": -12.5 },
+      "marketCapUsd": 1840000,
+      "liquidityUsd": 204000,
+      "volume24hUsd": 61000,
+      "txns24h": { "buys": 288, "sells": 415 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "DRUGS",
+      "name": "Drugs",
+      "dex": "DojoSwap",
+      "priceUsd": 0.000001214,
+      "changes": { "m5": -1.2, "h1": -4.4, "h6": -11.7, "h24": -21.4 },
+      "marketCapUsd": 1210000,
+      "liquidityUsd": 143000,
+      "volume24hUsd": 88000,
+      "txns24h": { "buys": 356, "sells": 602 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "NONJA",
+      "name": "Nonja",
+      "dex": "DojoSwap",
+      "priceUsd": 0.00000892,
+      "changes": { "m5": 3.1, "h1": 14.2, "h6": 38.6, "h24": 71.3 },
+      "marketCapUsd": 892000,
+      "liquidityUsd": 97000,
+      "volume24hUsd": 233000,
+      "txns24h": { "buys": 1702, "sells": 844 },
+      "pairUrl": ""
+    },
+    {
+      "symbol": "GINGER",
+      "name": "Ginger",
+      "dex": "Astroport",
+      "priceUsd": 0.0006041,
+      "changes": { "m5": 0.3, "h1": 1.6, "h6": 4.8, "h24": 9.8 },
+      "marketCapUsd": 604000,
+      "liquidityUsd": 81000,
+      "volume24hUsd": 39000,
+      "txns24h": { "buys": 214, "sells": 167 },
+      "pairUrl": ""
+    }
+  ]
+}
