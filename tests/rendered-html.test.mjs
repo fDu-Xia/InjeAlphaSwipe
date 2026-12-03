@@ -71,6 +71,36 @@ test("server-renders the live signal feed at /signals", async () => {
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/i);
 });
 
+test("Perp arena wires the swipe deck to Phantom behind an in-app confirmation", async () => {
+  const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+  const [arena, card, ticket, data, lobby, setup] = await Promise.all([
+    read("features/perp/PerpArena.tsx"),
+    read("features/perp/components/SignalCard.tsx"),
+    read("features/perp/components/TradeConfirmSheet.tsx"),
+    read("features/perp/hooks/usePerpData.ts"),
+    read("features/app/LobbyApp.tsx"),
+    read("features/perp/components/PerpSetup.tsx"),
+  ]);
+  assert.match(lobby, /route\.mode === "perp"[\s\S]*<PerpArena/);
+  // The only order call sits behind the confirmation sheet's onConfirm.
+  assert.equal((arena.match(/placeDerivativeMarketOrder\(/g) ?? []).length, 1);
+  assert.match(arena, /onConfirm=\{\(notional\) => void confirmOrder\(notional\)\}/);
+  assert.match(arena, /setPending\(\{ side: decision, notional \}\)/);
+  assert.doesNotMatch(card, /placeDerivativeMarketOrder|closeDerivativePosition/);
+  assert.match(ticket, /Approve in Phantom/);
+  assert.match(ticket, /Cancel/);
+  assert.match(ticket, /Leverage/);
+  assert.match(ticket, /Margin used/);
+  assert.match(ticket, /Fees/);
+  assert.match(ticket, /Real funds/);
+  // Wallet safety carried over from /signals.
+  assert.match(data, /localStorage\.removeItem\(LEGACY_PRIVATE_KEY_STORAGE_KEY\)/);
+  assert.doesNotMatch(data + arena + setup, /localStorage\.getItem\(LEGACY|privateKey|seedPhrase|mnemonic/);
+  assert.match(setup, /never asks for or stores a private key or seed phrase/);
+  assert.match(data, /fetch\("\/api\/signals\?schema=research-v2"/);
+  assert.match(data, /POSITION_REFRESH_MS/);
+});
+
 test("normalizes derivative minimum notional from quote-chain units", () => {
   assert.equal(
     derivativeMarginFromChainMarginToFixed({

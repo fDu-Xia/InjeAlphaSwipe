@@ -14,7 +14,7 @@
     "news:sync": "node scripts/sync-news.mjs && node scripts/enrich-news.mjs",
     "news:refresh": "node scripts/sync-news.mjs --refresh && node scripts/enrich-news.mjs --refresh",
     "test": "npm run test:unit && npm run build && node --test tests/rendered-html.test.mjs",
-    "test:unit": "node --experimental-strip-types --no-warnings --test tests/home-carousel.test.mjs",
+    "test:unit": "node --experimental-strip-types --no-warnings --test tests/home-carousel.test.mjs tests/perp-deck.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },

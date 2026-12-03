@@ -10,13 +10,25 @@ discussion.
 The home page is a demo Game Lobby: a swipeable 3D carousel of the three
 arenas (Perp / Prediction / Meme), a demo portfolio summary, and Home /
 Positions / Stats / Me navigation. All lobby data is clearly labelled `DEMO`;
-nothing in the lobby or the arena placeholders connects a wallet or places an
-order. Code lives in `features/` (carousel math in
-`features/home/lib/carouselMath.ts`, gesture state machine in
-`features/home/hooks/useArenaCarousel.ts`). In-app routes are hash-based
-(`#/arena/perp`, `#/positions`, `#/stats`, `#/me`, `#/settings`).
+nothing on the lobby home connects a wallet or places an order. Code lives in
+`features/` (carousel math in `features/home/lib/carouselMath.ts`, gesture
+state machine in `features/home/hooks/useArenaCarousel.ts`). In-app routes are
+hash-based (`#/arena/perp`, `#/positions`, `#/stats`, `#/me`, `#/settings`).
 
-The live signal feed described below has moved to `/signals`.
+### Perp arena (`#/arena/perp`)
+
+Entering Perp opens the live news-signal deck, restyled in the lobby's Arcade
+theme (`features/perp/`). The direction matches the lobby card: **swipe right
+= LONG, swipe left = SHORT, up = skip**; arrow keys and the Short / Skip / Long
+buttons do the same. Tap a card for research, hold it for Signal AI. A swipe
+never places an order by itself: it opens a confirmation sheet (size, leverage,
+margin, fees, risk, Cancel), and only "Approve in Phantom" builds the order,
+which Phantom then asks you to sign. The arena also has live Positions (10s
+refresh, two-step close) and Setup (Phantom, max notional, leverage).
+Prediction and Meme remain previews.
+
+The original feed is still served unchanged at `/signals` (note: it uses the
+older left = long / right = short direction).
 
 ## Live signal feed (`/signals`) — first-version scope
 

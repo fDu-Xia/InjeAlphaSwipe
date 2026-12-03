@@ -7,6 +7,7 @@ import { usePreferences } from "../home/hooks/usePreferences";
 import { useReducedMotion, useSystemReducedMotion } from "../home/hooks/useReducedMotion";
 import { loadDemoPortfolio } from "../home/mocks/portfolio";
 import type { ArenaMode, PortfolioState } from "../home/types";
+import { PerpArena } from "../perp/PerpArena";
 import { ArenaPlaceholder } from "../screens/ArenaPlaceholder";
 import { SettingsScreen } from "../screens/SettingsScreen";
 import { MeScreen, PositionsScreen, StatsScreen } from "../screens/TabScreens";
@@ -174,6 +175,13 @@ export function LobbyApp() {
               onOpenStats={() => selectTab("stats")}
               onOpenSettings={openSettings}
               onOpenProfile={() => selectTab("me")}
+            />
+          ) : route.name === "arena" && route.mode === "perp" ? (
+            <PerpArena
+              key="perp"
+              reducedMotion={reducedMotion}
+              hapticsEnabled={preferences.hapticsEnabled}
+              onBack={back}
             />
           ) : route.name === "arena" ? (
             <ArenaPlaceholder key={route.mode} mode={route.mode} onBack={back} />
