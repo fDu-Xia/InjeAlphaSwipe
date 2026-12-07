@@ -17,6 +17,7 @@ import { MeScreen, PositionsScreen, StatsScreen } from "../screens/TabScreens";
 import { BottomNav } from "./BottomNav";
 import { HOME_ROUTE, isTabRoute, parseHash, routeToHash, type Route, type TabName } from "./routes";
 import "../home/lobby.css";
+import "../home/neon.css";
 
 /* ---------- hash router (history-backed so browser / Android back works) ---------- */
 
