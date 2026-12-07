@@ -47,3 +47,8 @@ next-env.d.ts
 
 # local reference corpus (not part of the deployable app)
 /injective-docs/
+
+# Local tool state (Claude Code, Hallmark, oh-my-claudecode)
+.claude/
+.hallmark/
+.omc/
