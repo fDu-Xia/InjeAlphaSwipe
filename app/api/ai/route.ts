@@ -8,6 +8,7 @@ import {
   type SignalSymbol,
 } from "../../news-data";
 import { clientIp, consumeAiQuota, isSameOrigin } from "../../../lib/ai-guard";
+import { resolveCardContext, type CardContext } from "../../../lib/ai-card-context";
 
 const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
 const DEFAULT_OPENAI_MODEL = "gpt-5.6-sol";
@@ -26,6 +27,8 @@ type AiRequestBody = {
   question?: unknown;
   signal?: unknown;
   marketQuery?: unknown;
+  /** Prediction or Meme card: { arena, id }, resolved from bundled data on the server. */
+  card?: unknown;
 };
 
 type OpenAiResponsePayload = {
@@ -306,7 +309,8 @@ export async function POST(request: Request) {
   }
 
   const question = clampText(body.question, "", MAX_QUESTION_LENGTH);
-  const signal = resolveSignal(body);
+  const card: CardContext | null = resolveCardContext(body.card);
+  const signal = card ? null : resolveSignal(body);
 
   if (!question) {
     return Response.json(
@@ -315,9 +319,9 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!signal) {
+  if (!signal && !card) {
     return Response.json(
-      { error: "This signal is not in AlphaSwipe's supported market list." },
+      { error: "This card is not in AlphaSwipe's supported list." },
       { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
@@ -332,7 +336,7 @@ export async function POST(request: Request) {
 
   const inputText = JSON.stringify(
     {
-      signal: buildSignalContext(signal),
+      ...(card ? { card } : { signal: buildSignalContext(signal as NewsItem) }),
       userQuestion: question,
     },
     null,
@@ -349,9 +353,10 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         model,
         instructions: [
-          "You are AlphaSwipe Signal AI, a concise market research copilot for crypto and tokenized/RWA-related perpetual signals.",
+          "You are AlphaSwipe Signal AI, a concise market research copilot. The context is either a perpetual-futures news signal, a prediction-market event (outcomes priced as YES probabilities), or a meme-token post by a fictional KOL.",
+          "For a prediction-market event, reason about the odds, what would move them, and resolution rules. For a meme token, stress liquidity, concentration and drawdown risk, and say the KOL and post are fictional.",
           "Always answer in English, even when the user writes in another language.",
-          "Use only the supplied signal context plus clearly labeled general market reasoning. Do not invent live prices, order-book depth, account balances, or unprovided facts.",
+          "Use only the supplied context plus clearly labeled general market reasoning. Do not invent live prices, order-book depth, account balances, or unprovided facts.",
           "Use the supplied signal evaluation, macro view, industry view, fundamentals, market metrics, earnings analysis and risks. Clearly separate source facts from analysis.",
           "Call out uncertainty and what data would confirm or invalidate the signal.",
           "This chat cannot place trades. Do not give personalized financial advice; frame trade-related answers as risk, scenario, sizing, and execution considerations.",

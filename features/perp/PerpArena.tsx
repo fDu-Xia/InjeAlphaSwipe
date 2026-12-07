@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   closeDerivativePosition,
@@ -287,39 +287,6 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
               )}
             </div>
 
-            <div className="perp-actions" aria-label="Decide on this signal" role="group">
-              <button
-                type="button"
-                className="perp-action"
-                data-action="short"
-                disabled={!current || locked}
-                onClick={() => decide("short", MIN_NOTIONAL)}
-              >
-                <ArrowLeft aria-hidden="true" />
-                Short
-              </button>
-              <button
-                type="button"
-                className="perp-action"
-                data-action="skip"
-                disabled={!current || locked}
-                onClick={() => decide("skip", MIN_NOTIONAL)}
-              >
-                <ArrowUp aria-hidden="true" />
-                Skip
-              </button>
-              <button
-                type="button"
-                className="perp-action"
-                data-action="long"
-                disabled={!current || locked}
-                onClick={() => decide("long", MIN_NOTIONAL)}
-              >
-                Long
-                <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-            <p className="perp-hint">Tap a card for research. Hold it to ask Signal AI.</p>
           </div>
         ) : view === "positions" ? (
           <PerpPositions

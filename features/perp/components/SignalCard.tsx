@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import type { NewsItem } from "@/app/news-data";
+import { pickNewsImage } from "@/lib/news-images";
 import { SWIPE, formatNotional, resolveSwipe, swipeNotional, type SwipeDecision } from "../lib/perpMath";
 import { SignalResearch } from "./SignalResearch";
 
@@ -149,6 +150,7 @@ export function SignalCard({
   };
 
   const research = signal.analysis?.signal;
+  const photo = pickNewsImage(`${signal.title} ${signal.marketQuery} ${signal.tags.join(" ")}`, signal.id);
 
   return (
     <article
@@ -178,6 +180,8 @@ export function SignalCard({
         <SignalResearch signal={signal} onClose={onToggleFlip} onAskAi={onLongPress} />
       ) : (
         <div className="sig-front">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local photos are pre-sized to 960x600 */}
+          <img className="sig-photo" src={photo.src} alt={photo.alt} draggable={false} decoding="async" />
           <div className="sig-meta">
             <span className="sig-source">{signal.source}</span>
             <span className="sig-impact" data-impact={signal.impact.toLowerCase()}>

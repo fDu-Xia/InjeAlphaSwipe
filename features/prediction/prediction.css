@@ -1,0 +1,316 @@
+/* Prediction arena · inherits the Arcade tokens (both themes) and the Perp deck frame.
+ * signature: the headline as the cartridge, its markets stacked underneath as odds rows
+ * left swipe = YES (ember), right swipe = NO (acid), same two players as the lobby card
+ * the swipe distance is the stake; tap flips to the news and the AI read */
+
+.pred-front {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-md);
+  gap: var(--space-sm);
+  container-type: size;
+}
+
+/* The whole photo shows: the frame keeps the files' 16:10 shape; the market rows scroll below it. */
+.pred-photo {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0;
+}
+
+.pred-news {
+  flex: none;
+}
+
+.pred-news-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.pred-context {
+  flex: none;
+  padding: 0 var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-2);
+}
+
+.pred-headline {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.pred-event {
+  margin-top: var(--space-xs);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------ market rows */
+
+.pred-markets {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: none;
+  list-style: none;
+  border-top: var(--rule-bar) solid var(--color-ink);
+}
+
+/* Only a list that overflows gives up the card gesture to scroll. */
+.pred-markets[data-scrollable="true"] {
+  touch-action: pan-y;
+}
+
+.pred-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pred-row[data-selected="true"] {
+  background: var(--color-paper-3);
+  box-shadow: inset 5px 0 0 var(--color-accent-2);
+}
+
+.pred-row[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pred-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pred-row-label {
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+}
+
+.pred-row-reason {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.pred-row-odds {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-family: var(--font-outlier);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.pred-row-yes {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 900;
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------ signing */
+
+/* A swipe goes straight to Phantom; this holds the card until the wallet answers. */
+.pred-signing {
+  position: absolute;
+  inset: auto var(--space-md) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink-2);
+}
+
+.pred-signing-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.pred-signing-side {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1;
+}
+
+.pred-signing[data-side="yes"] .pred-signing-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.pred-signing-side {
+  color: var(--color-accent-text);
+}
+
+.pred-signing[data-side="no"] .pred-signing-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.pred-signing-side {
+  color: var(--color-accent-2-text);
+}
+
+/* ------------------------------------------------------------ back: news + AI */
+
+.pred-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pred-back-kicker,
+.pred-ai-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.pred-ai-kicker svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent-2-text);
+}
+
+.pred-back-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-block: var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-3);
+  object-fit: cover;
+}
+
+.lobby .pred-back-headline {
+  margin: var(--space-2xs) 0 var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.lobby .dossier-section .pred-back-event {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.lobby .dossier-section .pred-back-rules {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.pred-verdict {
+  padding-top: var(--space-sm);
+}
+
+.pred-verdict .dossier-verdict-label {
+  display: block;
+  margin-top: var(--space-2xs);
+  line-height: 1.1;
+}
+
+.pred-back-facts {
+  margin-top: var(--space-sm);
+}
+
+/* ------------------------------------------------------------ positions */
+
+.pred-badge {
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: var(--space-xs);
+  padding: 0 var(--space-xs);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-3);
+  font-size: var(--text-xs);
+  font-weight: 900;
+}
+
+.pred-proof {
+  margin: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.pred-proof > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-2xs);
+  font-size: var(--text-xs);
+}
+
+.pred-proof dt {
+  color: var(--color-muted);
+}
+
+.pred-proof dd {
+  margin: 0;
+  font-family: var(--font-outlier);
+  overflow-wrap: anywhere;
+  text-align: right;
+}

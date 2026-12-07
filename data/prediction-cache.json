@@ -1,0 +1,1608 @@
+{
+  "source": "seed",
+  "fetchedAt": "2026-12-04T10:24:38.071Z",
+  "note": "Committed snapshot of a real sync run on 2026-12-04; refresh with npm run predictions:sync",
+  "events": [
+    {
+      "id": "770450",
+      "slug": "fed-decision-in-december-20260729232808632",
+      "title": "Fed Decision in December?",
+      "description": "The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\n\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's December 2026 meeting.\n\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\n\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for December 8-9, 2026 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\n\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\n\nThis market may resolve as soon as the FOMC’s statement for their December meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \"No change\" bracket.",
+      "endDate": "2026-12-10T04:59:00Z",
+      "volume24hr": 5403599.293743,
+      "markets": [
+        {
+          "id": "3215007",
+          "conditionId": "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0",
+          "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+          "label": "No change",
+          "yesPrice": 0.0135,
+          "volume": 24352915.596325003,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "3215006",
+          "conditionId": "0xf17ad24eb4ad57926495b114149c765b9b95bc286eadc91cbbfa901ceb10d0b8",
+          "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+          "label": "25 bps decrease",
+          "yesPrice": 0.0015,
+          "volume": 20149342.641564,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "3215008",
+          "conditionId": "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+          "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+          "label": "25 bps increase",
+          "yesPrice": 0.94,
+          "volume": 19874022.705353,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "3215009",
+          "conditionId": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+          "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+          "label": "50+ bps increase",
+          "yesPrice": 0.0455,
+          "volume": 17964237.628433004,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "3215005",
+          "conditionId": "0xb9aee520bf51ac5f00b5c43e54ef9245bc9fcdef866ce8a33025f9a441cc651d",
+          "question": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+          "label": "50+ bps decrease",
+          "yesPrice": 0.0005,
+          "volume": 13878342.40941,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "A Dec. 9 Fed Rate Hike Looks Almost Certain. Here's What Could Still Surprise Stock Investors.",
+        "url": "https://www.fool.com/investing/2026/12/03/a-dec-9-fed-rate-hike-looks-almost-certain-heres-what-could-still-surprise-stock-investors/",
+        "source": "The Motley Fool",
+        "publishedAt": "2026-12-03T09:47:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "89502",
+      "slug": "what-price-will-bitcoin-hit-before-2027",
+      "title": "What price will Bitcoin hit in 2026?",
+      "description": "What price will Bitcoin hit before 2027?  ",
+      "endDate": "2027-01-01T05:00:00Z",
+      "volume24hr": 4035225.5440710005,
+      "markets": [
+        {
+          "id": "701502",
+          "conditionId": "0x024b68f77bfc019341ee3db8f57c103334e4b9430bba4746d8c94aafd8b36fee",
+          "question": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+          "label": "↓ 45,000",
+          "yesPrice": 0.4955,
+          "volume": 13017687.512627002,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "701501",
+          "conditionId": "0x752fa61c93f16c4b15e85b0bd438d9c684176b0ea7b319a84c8aca34616e8a8c",
+          "question": "Will Bitcoin dip to $55,000 by December 31, 2026?",
+          "label": "↓ 55,000",
+          "yesPrice": 1,
+          "volume": 11070069.213024,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "1339767",
+          "conditionId": "0xce3c54c3e773e8b3bf73e4c12af93205b21195d03b9c386e22f274b9acfc2c56",
+          "question": "Will Bitcoin dip to $50,000 by December 31, 2026?",
+          "label": "↓ 50,000",
+          "yesPrice": 0.9175,
+          "volume": 10765868.584730003,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "1057883",
+          "conditionId": "0x6fefc0438c7598b23531457c8c60541990d0786bd4bd9dfc3eabc8d95c291092",
+          "question": "Will Bitcoin reach $250,000 by December 31, 2026?",
+          "label": "↑ 250,000",
+          "yesPrice": 0.0015,
+          "volume": 5864203.199238,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "1057916",
+          "conditionId": "0xa885bfe10688056a9d0f4e9a1523bfa18f66fda065f0400d714ba54776083713",
+          "question": "Will Bitcoin dip to $15,000 by December 31, 2026?",
+          "label": "↓ 15,000",
+          "yesPrice": 0.0125,
+          "volume": 5277645.3219679985,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "701496",
+          "conditionId": "0xdaa4866bae18be58c5a79d2aeeffd035ec78f1bb49dbd88f72993997778a990f",
+          "question": "Will Bitcoin reach $100,000 by December 31, 2026?",
+          "label": "↑ 100,000",
+          "yesPrice": 0.011,
+          "volume": 5010435.3300560005,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "701503",
+          "conditionId": "0x2745c38ff0617cb345c1d2df19b4f74ea777508e07411e88eeb6ab3affcda2a2",
+          "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+          "label": "↓ 35,000",
+          "yesPrice": 0.1345,
+          "volume": 4701041.353925,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "1339768",
+          "conditionId": "0x1e5564c1a2a6839cc2780a889437c63786a2c2ec5e95569b710ee659a3e8baa2",
+          "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+          "label": "↓ 40,000",
+          "yesPrice": 0.281,
+          "volume": 4536465.125930001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "1345531",
+          "conditionId": "0xbb379a14cd03f68c35c279ddbd928a6326f4fd2e21827f8cdaaf59715d6df50e",
+          "question": "Will Bitcoin reach $90,000 by December 31, 2026?",
+          "label": "↑ 90,000",
+          "yesPrice": 0.018,
+          "volume": 4341941.623911,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "1393070",
+          "conditionId": "0xa7d7ed69cfd6107e5e005556730dcf45727c1cdd1001f0378f5e471526181c47",
+          "question": "Will Bitcoin reach $1,000,000 by December 31, 2026?",
+          "label": "↑ 1,000,000",
+          "yesPrice": 0.0015,
+          "volume": 4098080.767594,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "3013350",
+          "conditionId": "0x6c8bc8cd9b2d64358ad995ccee8e998cf0f81a89c4be0b8e51eadf09c6be60ba",
+          "question": "Will Bitcoin dip to $60,000 by December 31, 2026?",
+          "label": "↓ 60,000",
+          "yesPrice": 1,
+          "volume": 2929479.6194590004,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "701494",
+          "conditionId": "0xf9b6b5c3c6e07afe4aad6ed9ce4fa7545f9c2baa9f1dc632cd81a085c99acfe4",
+          "question": "Will Bitcoin reach $120,000 by December 31, 2026?",
+          "label": "↑ 120,000",
+          "yesPrice": 0.006,
+          "volume": 2789587.8975869995,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "Bitcoin Price Prediction for December 2026: Will BTC Hit $50K?",
+        "url": "https://www.cryptotimes.io/insights/bitcoin-price-prediction-for-december-2026-will-btc-hit-50k/",
+        "source": "The Crypto Times",
+        "publishedAt": "2026-12-01T11:14:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1500907",
+      "slug": "cs2-navi-vit-2026-12-04",
+      "title": "Counter-Strike: Natus Vincere vs Vitality (BO3) - PGL Major Singapore Stage 3",
+      "description": "This market refers to the Counter-Strike Round 3 match between Natus Vincere and Vitality in the PGL Major Singapore Stage 3, initially scheduled for December 4, 2026 at 1:30 AM ET.\n\nThis market will resolve to \"Natus Vincere\" if Natus Vincere win the match against Vitality.\n\nThis market will resolve to \"Vitality\" if Vitality win the match against Natus Vincere.\n\nIf the match ends in a tie, or is canceled or forfeited before it begins (including by disqualification), this market will resolve to 50-50.\n\nIf the match is postponed, it must be rescheduled to a start time on or before December 18, 2026 at 11:59 PM ET (14 calendar days after the originally scheduled start of December 4, 2026 at 1:30 AM ET). If, by that deadline, the most recently announced rescheduled start time is on or before the deadline, this market resolves based on the result of the match as played. Otherwise, this market resolves 50-50, regardless of whether the match is subsequently played.\n\nIf the match is suspended after it begins and is not completed by that deadline, this market will resolve 50-50.\n\nThe match is considered to have begun once live play begins in its first map or game. A round forced live because a team did not ready up within the allotted time counts as live play.\n\nIf the match begins but is not completed, and one team wins due to the opponent’s forfeiture, disqualification, or walkover, this market will resolve to the team who wins, unless the forfeiture or disqualification is because of an integrity violation or an ineligible player or roster, in which case this market will resolve 50-50.\n\nThe primary resolution source for this market will be final results published by the tournament administrator. Server or match platforms do not qualify as tournament administrators. If the tournament administrator has not published final results within 2 hours after the conclusion of the match, this market will resolve based on official information from https://hltv.org, or, if https://hltv.org has not published final results, a consensus of credible sources, including video evidence.\n\nResults are considered final when the tournament administrator publishes final results or, if it has not done so within 2 hours after the conclusion of the match, the publication of results through qualifying sources as described above. Any result, disqualification, void, or other ruling announced by the tournament administrator after the result is finalized will not be considered.\n\nIn cases where a team’s listed name includes minor discrepancies from the resolution source, this market will resolve based on the underlying real-world match rather than exact name matching. Recognizable abbreviations, alternate or erroneous spellings, sponsor tags, affiliate or academy designations, regional identifiers, and minor formatting differences will be treated as referring to the same team, provided the intended team can be clearly and uniquely identified within the relevant competition. If a listed team name has no reasonable connection to any participating team, or if it matches or could reasonably refer to another team in the same competition such that the intended team cannot be unambiguously determined, this market will resolve 50-50.",
+      "endDate": "2026-12-04T13:10:00Z",
+      "volume24hr": 3503100.801283001,
+      "markets": [
+        {
+          "id": "7560053",
+          "conditionId": "0x01b9b5654cae84382a823a0c97170b64ce000000000000000000000000000000",
+          "question": "Counter-Strike: Natus Vincere vs Vitality (BO3) - PGL Major Singapore Stage 3",
+          "label": "Match Winner",
+          "yesPrice": 0.365,
+          "volume": 1779276.0233800015,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560052",
+          "conditionId": "0x01d366c874973fcaab153423a54bdf135e000000000000000000000000000000",
+          "question": "Counter-Strike: Natus Vincere vs Vitality - Map 2 Winner",
+          "label": "Map 2 Winner",
+          "yesPrice": 0.9995,
+          "volume": 920255.3477759999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560051",
+          "conditionId": "0x01b4626e8c14f10de880f2e1d52b782e03000000000000000000000000000000",
+          "question": "Counter-Strike: Natus Vincere vs Vitality - Map 1 Winner",
+          "label": "Map 1 Winner",
+          "yesPrice": 0.0005,
+          "volume": 482108.4859279997,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560123",
+          "conditionId": "0x0169238d1b34223a4231b36d75f991b598000000000000000000000000000000",
+          "question": "Map Handicap: VIT (-1.5) vs Natus Vincere (+1.5)",
+          "label": "Map Handicap: VIT (-1.5) vs Natus Vincere (+1.5)",
+          "yesPrice": 0.0005,
+          "volume": 289833.85850200005,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560054",
+          "conditionId": "0x01ea51a2750157b0822b059844bff5fe1e000000000000000000000000000000",
+          "question": "Games Total: O/U 2.5",
+          "label": "O/U 2.5 Games",
+          "yesPrice": 0.9995,
+          "volume": 11194.797562,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560128",
+          "conditionId": "0x01af2c524671452a175d8707ffcf10bfc9000000000000000000000000000000",
+          "question": "Map 3 Total Rounds: Over/Under 21.5",
+          "label": "Map 3 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.66,
+          "volume": 7594.445541,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560125",
+          "conditionId": "0x0158ea588e1c561b0a6abad2787c4111d6000000000000000000000000000000",
+          "question": "Map 3 Rounds Handicap: Vitality (-3.5) vs Natus Vincere (+3.5)",
+          "label": "Map 3 Rounds Handicap: Vitality (-3.5) vs Natus Vincere (+3.5)",
+          "yesPrice": 0.51,
+          "volume": 6277.883567000001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560129",
+          "conditionId": "0x01e3ebbacee947f4d6cc0814ba633c1b49000000000000000000000000000000",
+          "question": "Map 2 Rounds Handicap: Vitality (-3.5) vs Natus Vincere (+3.5)",
+          "label": "Map 2 Rounds Handicap: Vitality (-3.5) vs Natus Vincere (+3.5)",
+          "yesPrice": 0.0005,
+          "volume": 2179.28728,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560126",
+          "conditionId": "0x018a50e5e52113b4706510334aaae91970000000000000000000000000000000",
+          "question": "Map 2 Total Rounds: Over/Under 21.5",
+          "label": "Map 2 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.9995,
+          "volume": 2020.261497,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560127",
+          "conditionId": "0x0188b7b34efb96d4ac9fc31f3c953d6b23000000000000000000000000000000",
+          "question": "Map 1 Rounds Handicap: Vitality (-3.5) vs Natus Vincere (+3.5)",
+          "label": "Map 1 Rounds Handicap: Vitality (-3.5) vs Natus Vincere (+3.5)",
+          "yesPrice": 0.0005,
+          "volume": 1825.462829,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7560130",
+          "conditionId": "0x01243759c990120871fe7e7767b7340ab8000000000000000000000000000000",
+          "question": "Map 1 Total Rounds: Over/Under 21.5",
+          "label": "Map 1 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.9995,
+          "volume": 524.9474210000001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7572248",
+          "conditionId": "0x01d83edf782b4ec015ba84be23affc002b000000000000000000000000000000",
+          "question": "Map 1 Rounds Handicap: Natus Vincere (-3.5) vs Vitality (+3.5)",
+          "label": "Map 1 Rounds Handicap: Natus Vincere (-3.5) vs Vitality (+3.5)",
+          "yesPrice": 0.2965,
+          "volume": 5,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "PGL Singapore Major 2026 Stage 3 Results: 1win Stun Falcons, Standings and Day 3 Schedule",
+        "url": "https://www.talkesport.com/news/cs2/pgl-singapore-major-2026-stage-3-results/",
+        "source": "TalkEsport",
+        "publishedAt": "2026-12-02T08:19:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1501324",
+      "slug": "cs2-fal2-nip-2026-12-04",
+      "title": "Counter-Strike: Team Falcons vs NIP (BO3) - PGL Major Singapore Stage 3",
+      "description": "This market refers to the Counter-Strike Round 3 match between Team Falcons and NIP in the PGL Major Singapore Stage 3, initially scheduled for December 4, 2026 at 4:00 AM ET.\n\nThis market will resolve to \"Team Falcons\" if Team Falcons win the match against NIP.\n\nThis market will resolve to \"NIP\" if NIP win the match against Team Falcons.\n\nIf the match ends in a tie, or is canceled or forfeited before it begins (including by disqualification), this market will resolve to 50-50.\n\nIf the match is postponed, it must be rescheduled to a start time on or before December 18, 2026 at 11:59 PM ET (14 calendar days after the originally scheduled start of December 4, 2026 at 4:00 AM ET). If, by that deadline, the most recently announced rescheduled start time is on or before the deadline, this market resolves based on the result of the match as played. Otherwise, this market resolves 50-50, regardless of whether the match is subsequently played.\n\nIf the match is suspended after it begins and is not completed by that deadline, this market will resolve 50-50.\n\nThe match is considered to have begun once live play begins in its first map or game. A round forced live because a team did not ready up within the allotted time counts as live play.\n\nIf the match begins but is not completed, and one team wins due to the opponent’s forfeiture, disqualification, or walkover, this market will resolve to the team who wins, unless the forfeiture or disqualification is because of an integrity violation or an ineligible player or roster, in which case this market will resolve 50-50.\n\nThe primary resolution source for this market will be final results published by the tournament administrator. Server or match platforms do not qualify as tournament administrators. If the tournament administrator has not published final results within 2 hours after the conclusion of the match, this market will resolve based on official information from https://hltv.org, or, if https://hltv.org has not published final results, a consensus of credible sources, including video evidence.\n\nResults are considered final when the tournament administrator publishes final results or, if it has not done so within 2 hours after the conclusion of the match, the publication of results through qualifying sources as described above. Any result, disqualification, void, or other ruling announced by the tournament administrator after the result is finalized will not be considered.\n\nIn cases where a team’s listed name includes minor discrepancies from the resolution source, this market will resolve based on the underlying real-world match rather than exact name matching. Recognizable abbreviations, alternate or erroneous spellings, sponsor tags, affiliate or academy designations, regional identifiers, and minor formatting differences will be treated as referring to the same team, provided the intended team can be clearly and uniquely identified within the relevant competition. If a listed team name has no reasonable connection to any participating team, or if it matches or could reasonably refer to another team in the same competition such that the intended team cannot be unambiguously determined, this market will resolve 50-50.",
+      "endDate": "2026-12-04T13:45:00Z",
+      "volume24hr": 2253038.0165079995,
+      "markets": [
+        {
+          "id": "7561280",
+          "conditionId": "0x0184a64582edc17b4e89147814edbf32d9000000000000000000000000000000",
+          "question": "Counter-Strike: Team Falcons vs NIP (BO3) - PGL Major Singapore Stage 3",
+          "label": "Match Winner",
+          "yesPrice": 0.0005,
+          "volume": 906490.1114969997,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561279",
+          "conditionId": "0x018d872c4abd7eca5eab045ce2761f8119000000000000000000000000000000",
+          "question": "Counter-Strike: Team Falcons vs NIP - Map 2 Winner",
+          "label": "Map 2 Winner",
+          "yesPrice": 0.0005,
+          "volume": 743922.2634299998,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561278",
+          "conditionId": "0x0111084a88172d2c3897047559fc9fd8bc000000000000000000000000000000",
+          "question": "Counter-Strike: Team Falcons vs NIP - Map 1 Winner",
+          "label": "Map 1 Winner",
+          "yesPrice": 0.0005,
+          "volume": 511727.5241410003,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561282",
+          "conditionId": "0x01666ea10ee4d8eacc85387d18ee5f34fc000000000000000000000000000000",
+          "question": "Map Handicap: FAL (-1.5) vs NIP (+1.5)",
+          "label": "Map Handicap: FAL (-1.5) vs NIP (+1.5)",
+          "yesPrice": 0.0005,
+          "volume": 62012.495032000006,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561321",
+          "conditionId": "0x0169c90b53b1be0c7d5ccac0694bc9f52e000000000000000000000000000000",
+          "question": "Map 2 Rounds Handicap: Team Falcons (-3.5) vs NIP (+3.5)",
+          "label": "Map 2 Rounds Handicap: Team Falcons (-3.5) vs NIP (+3.5)",
+          "yesPrice": 0.0005,
+          "volume": 17530.969464,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561324",
+          "conditionId": "0x0148889b642eb159da2f3bd0c6b37d1ed0000000000000000000000000000000",
+          "question": "Map 2 Total Rounds: Over/Under 21.5",
+          "label": "Map 2 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.0005,
+          "volume": 4470.233053,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561281",
+          "conditionId": "0x0102c699088cddfb20104634c578ff95b8000000000000000000000000000000",
+          "question": "Games Total: O/U 2.5",
+          "label": "O/U 2.5 Games",
+          "yesPrice": 0.0005,
+          "volume": 3732.2181760000003,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7572504",
+          "conditionId": "0x011e169c0ee31900bffb49e9687c1289be000000000000000000000000000000",
+          "question": "Map Handicap: NIP (-1.5) vs Team Falcons (+1.5)",
+          "label": "Map Handicap: NIP (-1.5) vs Team Falcons (+1.5)",
+          "yesPrice": 0.9995,
+          "volume": 1267.702909,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561319",
+          "conditionId": "0x011005cb18c2891ce5bab0081ec0266076000000000000000000000000000000",
+          "question": "Map 1 Rounds Handicap: Team Falcons (-3.5) vs NIP (+3.5)",
+          "label": "Map 1 Rounds Handicap: Team Falcons (-3.5) vs NIP (+3.5)",
+          "yesPrice": 0.0005,
+          "volume": 1027.53875,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561322",
+          "conditionId": "0x0190b3ef73d2ec4c1067f8cd2b1e780858000000000000000000000000000000",
+          "question": "Map 1 Total Rounds: Over/Under 21.5",
+          "label": "Map 1 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.0005,
+          "volume": 540.97729,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7561323",
+          "conditionId": "0x01eece55689d3b22e7a85e1d67c88e1ba5000000000000000000000000000000",
+          "question": "Map 3 Rounds Handicap: Team Falcons (-3.5) vs NIP (+3.5)",
+          "label": "Map 3 Rounds Handicap: Team Falcons (-3.5) vs NIP (+3.5)",
+          "yesPrice": 0.5,
+          "volume": 250,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7572468",
+          "conditionId": "0x01118c91dd5ca8cbc44775485ea356d0c4000000000000000000000000000000",
+          "question": "Map 1 Rounds Handicap: NIP (-3.5) vs Team Falcons (+3.5)",
+          "label": "Map 1 Rounds Handicap: NIP (-3.5) vs Team Falcons (+3.5)",
+          "yesPrice": 0.9995,
+          "volume": 60.982766,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "PGL Singapore Major 2026 Stage 3 Results: 1win Stun Falcons, Standings and Day 3 Schedule",
+        "url": "https://www.talkesport.com/news/cs2/pgl-singapore-major-2026-stage-3-results/",
+        "source": "TalkEsport",
+        "publishedAt": "2026-12-02T08:19:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1500905",
+      "slug": "cs2-fut-ts7-2026-12-03",
+      "title": "Counter-Strike: FUT Esports vs Spirit (BO3) - PGL Major Singapore Stage 3",
+      "description": "This market refers to the Counter-Strike Round 3 match between FUT Esports and Spirit in the PGL Major Singapore Stage 3, initially scheduled for December 3, 2026 at 11:00 PM ET.\n\nThis market will resolve to \"FUT Esports\" if FUT Esports win the match against Spirit.\n\nThis market will resolve to \"Spirit\" if Spirit win the match against FUT Esports.\n\nIf the match ends in a tie, or is canceled or forfeited before it begins (including by disqualification), this market will resolve to 50-50.\n\nIf the match is postponed, it must be rescheduled to a start time on or before December 17, 2026 at 11:59 PM ET (14 calendar days after the originally scheduled start of December 3, 2026 at 11:00 PM ET). If, by that deadline, the most recently announced rescheduled start time is on or before the deadline, this market resolves based on the result of the match as played. Otherwise, this market resolves 50-50, regardless of whether the match is subsequently played.\n\nIf the match is suspended after it begins and is not completed by that deadline, this market will resolve 50-50.\n\nThe match is considered to have begun once live play begins in its first map or game. A round forced live because a team did not ready up within the allotted time counts as live play.\n\nIf the match begins but is not completed, and one team wins due to the opponent’s forfeiture, disqualification, or walkover, this market will resolve to the team who wins, unless the forfeiture or disqualification is because of an integrity violation or an ineligible player or roster, in which case this market will resolve 50-50.\n\nThe primary resolution source for this market will be final results published by the tournament administrator. Server or match platforms do not qualify as tournament administrators. If the tournament administrator has not published final results within 2 hours after the conclusion of the match, this market will resolve based on official information from https://hltv.org, or, if https://hltv.org has not published final results, a consensus of credible sources, including video evidence.\n\nResults are considered final when the tournament administrator publishes final results or, if it has not done so within 2 hours after the conclusion of the match, the publication of results through qualifying sources as described above. Any result, disqualification, void, or other ruling announced by the tournament administrator after the result is finalized will not be considered.\n\nIn cases where a team’s listed name includes minor discrepancies from the resolution source, this market will resolve based on the underlying real-world match rather than exact name matching. Recognizable abbreviations, alternate or erroneous spellings, sponsor tags, affiliate or academy designations, regional identifiers, and minor formatting differences will be treated as referring to the same team, provided the intended team can be clearly and uniquely identified within the relevant competition. If a listed team name has no reasonable connection to any participating team, or if it matches or could reasonably refer to another team in the same competition such that the intended team cannot be unambiguously determined, this market will resolve 50-50.",
+      "endDate": "2026-12-04T16:30:00Z",
+      "volume24hr": 1130512.701201,
+      "markets": [
+        {
+          "id": "7560045",
+          "conditionId": "0x015ed6914ab675f71f9a42482ec1e9c011000000000000000000000000000000",
+          "question": "Counter-Strike: FUT Esports vs Spirit (BO3) - PGL Major Singapore Stage 3",
+          "label": "Match Winner",
+          "yesPrice": 0.375,
+          "volume": 778415.342911,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560138",
+          "conditionId": "0x01a343dca36f0ffeb36000d1a94777ad44000000000000000000000000000000",
+          "question": "Map Handicap: TS (-1.5) vs FUT Esports (+1.5)",
+          "label": "Map Handicap: TS (-1.5) vs FUT Esports (+1.5)",
+          "yesPrice": 0.335,
+          "volume": 315149.890354,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560044",
+          "conditionId": "0x014d19b333ec4e3d0d1cc4a40395d2d946000000000000000000000000000000",
+          "question": "Counter-Strike: FUT Esports vs Spirit - Map 2 Winner",
+          "label": "Map 2 Winner",
+          "yesPrice": 0.465,
+          "volume": 23494.676096,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560043",
+          "conditionId": "0x014bf725f4ec23397712808b6abb69495f000000000000000000000000000000",
+          "question": "Counter-Strike: FUT Esports vs Spirit - Map 1 Winner",
+          "label": "Map 1 Winner",
+          "yesPrice": 0.385,
+          "volume": 9133.663529,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560046",
+          "conditionId": "0x0153d587d9e595dfaec4f786a585888c17000000000000000000000000000000",
+          "question": "Games Total: O/U 2.5",
+          "label": "O/U 2.5 Games",
+          "yesPrice": 0.495,
+          "volume": 4026.081385,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560143",
+          "conditionId": "0x01b06677fdf64dc285b5068d5856cb98b6000000000000000000000000000000",
+          "question": "Map 1 Rounds Handicap: Spirit (-3.5) vs FUT Esports (+3.5)",
+          "label": "Map 1 Rounds Handicap: Spirit (-3.5) vs FUT Esports (+3.5)",
+          "yesPrice": 0.41,
+          "volume": 95.177779,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560139",
+          "conditionId": "0x0103fd9317dbe642be2a58cf2de3bedc70000000000000000000000000000000",
+          "question": "Map 2 Total Rounds: Over/Under 21.5",
+          "label": "Map 2 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.515,
+          "volume": 89.545445,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560140",
+          "conditionId": "0x0106d8b1190c2b6b046aefdc51c9be197b000000000000000000000000000000",
+          "question": "Map 1 Total Rounds: Over/Under 21.5",
+          "label": "Map 1 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.495,
+          "volume": 69.95370199999999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560142",
+          "conditionId": "0x010e20a82c896b45cc15b82403b6140d14000000000000000000000000000000",
+          "question": "Map 2 Rounds Handicap: Spirit (-3.5) vs FUT Esports (+3.5)",
+          "label": "Map 2 Rounds Handicap: Spirit (-3.5) vs FUT Esports (+3.5)",
+          "yesPrice": 0.395,
+          "volume": 38.37,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560141",
+          "conditionId": "0x01da03c43d50bc9d162b41655d6c289efd000000000000000000000000000000",
+          "question": "Map 3 Total Rounds: Over/Under 21.5",
+          "label": "Map 3 Total Rounds: Over/Under 21.5",
+          "yesPrice": 0.7,
+          "volume": 0,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7560144",
+          "conditionId": "0x01cb282365ec9861049cf12f5accc86dee000000000000000000000000000000",
+          "question": "Map 3 Rounds Handicap: Spirit (-3.5) vs FUT Esports (+3.5)",
+          "label": "Map 3 Rounds Handicap: Spirit (-3.5) vs FUT Esports (+3.5)",
+          "yesPrice": 0.52,
+          "volume": 0,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        }
+      ],
+      "news": {
+        "title": "PGL Singapore Major 2026 Stage 3 Results: 1win Stun Falcons, Standings and Day 3 Schedule",
+        "url": "https://www.talkesport.com/news/cs2/pgl-singapore-major-2026-stage-3-results/",
+        "source": "TalkEsport",
+        "publishedAt": "2026-12-02T08:19:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "79987",
+      "slug": "next-french-presidential-election",
+      "title": "Next French Presidential Election",
+      "description": "The next French presidential election is currently expected to be held around April 2027.  This market pertains to the outcome of the next French presidential election, regardless of whether it follows the scheduled end of the current term or is held earlier. \n\nThe President of France is elected via a two-round system; a candidate must secure over 50% of the vote to win outright in the first round. If no candidate achieves this, the top two contenders advance to a runoff.\n\nThis market will resolve according to the candidate who wins this election.\n\nThis market includes any potential second round. If, for any reason, the results of the election are not known by December 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThis market will resolve based on the result of the election as indicated by a consensus of credible reporting. If there is ambiguity, this market will resolve based solely on the official results as reported by the French Government, specifically the Ministry of the Interior (https://www.interieur.gouv.fr/).",
+      "endDate": "2027-04-19T03:59:00Z",
+      "volume24hr": 1090868.822013,
+      "markets": [
+        {
+          "id": "679022",
+          "conditionId": "0xce610556ec78cfd7894f4169d91fe70e31c2fb49f927fffd7fe7d06530f88d56",
+          "question": "Will David Lisnard win the 2027 French presidential election?",
+          "label": "David Lisnard",
+          "yesPrice": 0.2745,
+          "volume": 10131890.617862,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679023",
+          "conditionId": "0x06a27c2810eaca94b53e7a17f15ad47761399ba445a6b02039b2679da203262d",
+          "question": "Will Xavier Bertrand win the 2027 French presidential election?",
+          "label": "Xavier Bertrand",
+          "yesPrice": 0.0015,
+          "volume": 7580909.591025001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679035",
+          "conditionId": "0x34ed4ad7a7825f168e1084f53e8f60a161579d783b2740e50aa52f710925a136",
+          "question": "Will Ségolène Royal win the 2027 French presidential election?",
+          "label": "Ségolène Royal",
+          "yesPrice": 0.0005,
+          "volume": 6996086.052871,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679018",
+          "conditionId": "0x8126317d621047fb13d508a2651eecc8d38305904671822a62309c5aabd353aa",
+          "question": "Will Marine Le Pen win the 2027 French presidential election?",
+          "label": "Marine Le Pen",
+          "yesPrice": 0.4755,
+          "volume": 6985153.183937999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679036",
+          "conditionId": "0xaba4bb720c6c1b2e48087f5af4a57fd1e9f05814a936e9f6b1c37f10436a34fc",
+          "question": "Will François Asselineau win the 2027 French presidential election?",
+          "label": "François Asselineau",
+          "yesPrice": 0.0005,
+          "volume": 6517394.207451,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679049",
+          "conditionId": "0x06ea9c02b4c6a2f7f07f78e21411bd367636564edb27c72cd038b556aada1a64",
+          "question": "Will Mathilde Panot win the 2027 French presidential election?",
+          "label": "Mathilde Panot",
+          "yesPrice": 0.0005,
+          "volume": 6449226.687722002,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679033",
+          "conditionId": "0xbac8d3ca6cc7297022850562d9d66669d5e0a112767337f8a5955417f1984b54",
+          "question": "Will Olivier Faure win the 2027 French presidential election?",
+          "label": "Olivier Faure",
+          "yesPrice": 0.0005,
+          "volume": 6435165.744355001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679041",
+          "conditionId": "0x3a8209fbd45fef3be23fb3480eb1c961c85f7bdd07d4a3391f5949252156c594",
+          "question": "Will François Bayrou win the 2027 French presidential election?",
+          "label": "François Bayrou",
+          "yesPrice": 0.0005,
+          "volume": 5955334.321652,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679043",
+          "conditionId": "0xfd431e070263b5f24e43a8fc44532bf41aa008d99cab2330d979913b1c580bd2",
+          "question": "Will Yaël Braun-Pivet win the 2027 French presidential election?",
+          "label": "Yaël Braun-Pivet",
+          "yesPrice": 0.0005,
+          "volume": 5894358.359579001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679042",
+          "conditionId": "0x0b298ab2b2cad3308d486c804985c1ede7ea949bde363f44784a3b2a460be788",
+          "question": "Will Élisabeth Borne win the 2027 French presidential election?",
+          "label": "Élisabeth Borne",
+          "yesPrice": 0.0005,
+          "volume": 5558939.111541,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679039",
+          "conditionId": "0x6ccebbc57547f8b777aa4ef70a452bb5034055d183131a9b6db47fd8d0777921",
+          "question": "Will Michel Barnier win the 2027 French presidential election?",
+          "label": "Michel Barnier",
+          "yesPrice": 0.0005,
+          "volume": 5331742.287684,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "679048",
+          "conditionId": "0xa6c3848b7861841cc9d93a5c2c1d26b3f44e0298a49889968a627214a2b177ae",
+          "question": "Will Manuel Bompard win the 2027 French presidential election?",
+          "label": "Manuel Bompard",
+          "yesPrice": 0.0005,
+          "volume": 5271841.483263,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "Macron tells Trump 'not to interfere' in French presidential election",
+        "url": "https://www.france24.com/en/france/20261201-macron-trump-french-presidential-election",
+        "source": "France 24",
+        "publishedAt": "2026-11-30T18:04:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1482303",
+      "slug": "what-price-will-bitcoin-hit-november-30-december-6-2026",
+      "title": "What price will Bitcoin hit November 30-December 6?",
+      "description": "What price will Bitcoin hit November 30-December 6?",
+      "endDate": "2026-12-07T05:00:00Z",
+      "volume24hr": 1064567.931287,
+      "markets": [
+        {
+          "id": "7468913",
+          "conditionId": "0xf539c49f03d24f089e1b65fecea7571433790d0954ca4add6045ae0c5f3812e1",
+          "question": "Will Bitcoin dip to $50,000 November 30-December 6?",
+          "label": "↓ 50,000",
+          "yesPrice": 0.892,
+          "volume": 334256.49658299994,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468915",
+          "conditionId": "0x75d325a36d03eb3f4480329b25c440bd183c07cd3b7f294ce113fbbc78db26f9",
+          "question": "Will Bitcoin dip to $48,000 November 30-December 6?",
+          "label": "↓ 48,000",
+          "yesPrice": 0.6045,
+          "volume": 322002.345902,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468917",
+          "conditionId": "0x0401e537128d1aefbbdd974d9cc315aca875c629810205e462edebc379981066",
+          "question": "Will Bitcoin dip to $46,000 November 30-December 6?",
+          "label": "↓ 46,000",
+          "yesPrice": 0.366,
+          "volume": 262466.485075,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468897",
+          "conditionId": "0x2116e4492c098ac5abe6fd859f450f2684a4d662349f213f6065fb04c0885869",
+          "question": "Will Bitcoin reach $62,000 November 30-December 6?",
+          "label": "↑ 62,000",
+          "yesPrice": 0.022,
+          "volume": 230309.34084199998,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468892",
+          "conditionId": "0xc2b38821074c3e070aea021d96ee388698b07c9c0f5aa5b71fb5e967f3cb85fd",
+          "question": "Will Bitcoin reach $64,000 November 30-December 6?",
+          "label": "↑ 64,000",
+          "yesPrice": 0.012,
+          "volume": 183358.594982,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468877",
+          "conditionId": "0xd33747d48b3e084a330605d7db536d5e1825661141187c9e28d866730b6c71c5",
+          "question": "Will Bitcoin reach $70,000 November 30-December 6?",
+          "label": "↑ 70,000",
+          "yesPrice": 0.0035,
+          "volume": 175122.50939400002,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468911",
+          "conditionId": "0xd5f0019e17ef936a3ac9ea2ed69dd469f7f66be7c98aec3cbfd40920ee59157e",
+          "question": "Will Bitcoin dip to $52,000 November 30-December 6?",
+          "label": "↓ 52,000",
+          "yesPrice": 1,
+          "volume": 173406.74362000002,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468905",
+          "conditionId": "0x91a14b7bc74000a360293e5f24a34f879b09eab069abbf57ea86520f88c7c796",
+          "question": "Will Bitcoin dip to $56,000 November 30-December 6?",
+          "label": "↓ 56,000",
+          "yesPrice": 1,
+          "volume": 156836.78885299998,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468908",
+          "conditionId": "0xbd5dfd2ac4051871dd74db42912eaeed74a33976b21358c3f089d33292e9baf0",
+          "question": "Will Bitcoin dip to $54,000 November 30-December 6?",
+          "label": "↓ 54,000",
+          "yesPrice": 1,
+          "volume": 148538.30697600002,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468887",
+          "conditionId": "0x07a89cfef49d833861f73d526425d600660d9bdd5f8760100ba399d59fb378ea",
+          "question": "Will Bitcoin reach $66,000 November 30-December 6?",
+          "label": "↑ 66,000",
+          "yesPrice": 0.009,
+          "volume": 144566.30079,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7562211",
+          "conditionId": "0x98186f808c1bf00add4f7928535a1ff7e70bf61560b3693185aa836c8de140f6",
+          "question": "Will Bitcoin dip to $42,000 November 30-December 6?",
+          "label": "↓ 42,000",
+          "yesPrice": 0.1255,
+          "volume": 93634.446207,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7468882",
+          "conditionId": "0x9ab6f08c10667d81cd969c11879a4163490351e612e18f66bdbaf2b842984962",
+          "question": "Will Bitcoin reach $68,000 November 30-December 6?",
+          "label": "↑ 68,000",
+          "yesPrice": 0.0055,
+          "volume": 83168.699945,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "Bitcoin ETF outflows hit record $6.2B in November as BTC tumbles 23%",
+        "url": "https://invezz.com/news/2026/12/01/bitcoin-etf-outflows-record-6-2-billion-november/",
+        "source": "Invezz",
+        "publishedAt": "2026-11-30T21:04:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1488034",
+      "slug": "what-price-will-bitcoin-hit-in-december-2026",
+      "title": "What price will Bitcoin hit in December?",
+      "description": "What price will Bitcoin hit in December?",
+      "endDate": "2027-01-01T05:00:00Z",
+      "volume24hr": 930090.422808,
+      "markets": [
+        {
+          "id": "7494889",
+          "conditionId": "0x01817f147feddd9901b6cb9cafa5b8cd21000000000000000000000000000000",
+          "question": "Will Bitcoin dip to $50,000 in December?",
+          "label": "↓ 50,000",
+          "yesPrice": 0.905,
+          "volume": 281350.3846289999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494881",
+          "conditionId": "0x01c73c9627c37b3a4a59e75e98a3573908000000000000000000000000000000",
+          "question": "Will Bitcoin reach $70,000 in December?",
+          "label": "↑ 70,000",
+          "yesPrice": 0.075,
+          "volume": 170909.98533300002,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494890",
+          "conditionId": "0x01ac3f8ff3aecc7715fd281c0f1448f2da000000000000000000000000000000",
+          "question": "Will Bitcoin dip to $47,500 in December?",
+          "label": "↓ 47,500",
+          "yesPrice": 0.71,
+          "volume": 134128.606455,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494891",
+          "conditionId": "0x013248cc25c522602df75d8c2fc5ccba3b000000000000000000000000000000",
+          "question": "Will Bitcoin dip to $45,000 in December?",
+          "label": "↓ 45,000",
+          "yesPrice": 0.53,
+          "volume": 133865.183713,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494883",
+          "conditionId": "0x0129df9889779f1e5aa5ae86d3eb160e9a000000000000000000000000000000",
+          "question": "Will Bitcoin reach $65,000 in December?",
+          "label": "↑ 65,000",
+          "yesPrice": 0.155,
+          "volume": 123759.34896800002,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494882",
+          "conditionId": "0x01418d552db8211749474d77f7df08eb9a000000000000000000000000000000",
+          "question": "Will Bitcoin reach $67,500 in December?",
+          "label": "↑ 67,500",
+          "yesPrice": 0.115,
+          "volume": 123063.179464,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494893",
+          "conditionId": "0x01b6d7316273dc8d1b6bdd7fa005f2bc7e000000000000000000000000000000",
+          "question": "Will Bitcoin dip to $40,000 in December?",
+          "label": "↓ 40,000",
+          "yesPrice": 0.3035,
+          "volume": 91826.659044,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7494879",
+          "conditionId": "0x01f15ad01971e7d0e80c486f4986cddf72000000000000000000000000000000",
+          "question": "Will Bitcoin reach $75,000 in December?",
+          "label": "↑ 75,000",
+          "yesPrice": 0.0305,
+          "volume": 88481.536971,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7494887",
+          "conditionId": "0x019d83d54ad3dffd8d64ae96e29c2226c5000000000000000000000000000000",
+          "question": "Will Bitcoin dip to $55,000 in December?",
+          "label": "↓ 55,000",
+          "yesPrice": 1,
+          "volume": 84916.69990600002,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7494880",
+          "conditionId": "0x01415f177a786fa820888086f521da8d39000000000000000000000000000000",
+          "question": "Will Bitcoin reach $72,500 in December?",
+          "label": "↑ 72,500",
+          "yesPrice": 0.045,
+          "volume": 82098.396123,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7494877",
+          "conditionId": "0x0157f2f83a4a9c223770e438ce335ad941000000000000000000000000000000",
+          "question": "Will Bitcoin reach $80,000 in December?",
+          "label": "↑ 80,000",
+          "yesPrice": 0.021,
+          "volume": 71836.75462899999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7494892",
+          "conditionId": "0x0148a54070ad6e08136f39cf0301d21093000000000000000000000000000000",
+          "question": "Will Bitcoin dip to $42,500 in December?",
+          "label": "↓ 42,500",
+          "yesPrice": 0.38,
+          "volume": 70474.043383,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        }
+      ],
+      "news": {
+        "title": "Bitcoin Price Prediction for December 2026: Will BTC Hit $50K?",
+        "url": "https://www.cryptotimes.io/insights/bitcoin-price-prediction-for-december-2026-will-btc-hit-50k/",
+        "source": "The Crypto Times",
+        "publishedAt": "2026-12-01T11:14:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1468888",
+      "slug": "bitcoin-above-on-december-4-2026",
+      "title": "Bitcoin above ___ on December 4?",
+      "description": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "endDate": "2026-12-04T17:00:00Z",
+      "volume24hr": 838451.875165,
+      "markets": [
+        {
+          "id": "7397543",
+          "conditionId": "0x7ab1d7d70527418fda4790ea9501ad963cf2306de749f6259b44e6d6347ec098",
+          "question": "Will the price of Bitcoin be above $54,000 on December 4?",
+          "label": "54,000",
+          "yesPrice": 0.0815,
+          "volume": 235724.761846,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397540",
+          "conditionId": "0x7b4e31cfef7cfb4c54679916aec3ed010db5374a846c85666e4b8a58ff353c6d",
+          "question": "Will the price of Bitcoin be above $50,000 on December 4?",
+          "label": "50,000",
+          "yesPrice": 0.5725,
+          "volume": 234103.612393,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397546",
+          "conditionId": "0xfcd80215f08c720a4468ab3b5109aa22719fcee5996e53359b6da07734227abd",
+          "question": "Will the price of Bitcoin be above $56,000 on December 4?",
+          "label": "56,000",
+          "yesPrice": 0.032,
+          "volume": 234053.78816899998,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397542",
+          "conditionId": "0xdbc4b32c4ec22ca43145522e180591ede3a1e21c0b84c74d29112348f381e3fc",
+          "question": "Will the price of Bitcoin be above $52,000 on December 4?",
+          "label": "52,000",
+          "yesPrice": 0.279,
+          "volume": 152444.28686599998,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397548",
+          "conditionId": "0x6e461f3d14cceb8f69c8e4032aa61471f403e88b5e21c17c998ac358236b2051",
+          "question": "Will the price of Bitcoin be above $58,000 on December 4?",
+          "label": "58,000",
+          "yesPrice": 0.0085,
+          "volume": 148216.724048,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397550",
+          "conditionId": "0xd4fc9ac9227bf0476c879caf19ffed29063469ac182702589d9931f326fcbf1a",
+          "question": "Will the price of Bitcoin be above $60,000 on December 4?",
+          "label": "60,000",
+          "yesPrice": 0.0055,
+          "volume": 121546.50274000001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397554",
+          "conditionId": "0xf2979dfee926bb5be638671b1fbad40afbb8950fa074393739c1c8835cdaeea0",
+          "question": "Will the price of Bitcoin be above $64,000 on December 4?",
+          "label": "64,000",
+          "yesPrice": 0.0005,
+          "volume": 70797.652234,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397552",
+          "conditionId": "0x88f5e71c49761b44169e816ca1302e950359336fa562d16cb584e89561fb6bf9",
+          "question": "Will the price of Bitcoin be above $62,000 on December 4?",
+          "label": "62,000",
+          "yesPrice": 0.0025,
+          "volume": 69283.003562,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397557",
+          "conditionId": "0xb1b289a69437957e93e55b16cd6a3c97d18141eb04d7e6deb3c1eaa5872f8389",
+          "question": "Will the price of Bitcoin be above $66,000 on December 4?",
+          "label": "66,000",
+          "yesPrice": 0.0005,
+          "volume": 54858.003135,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397560",
+          "conditionId": "0xe8195ef7c7750d678bb7d6707266a3a807d1e661663c8049d9bcd034e5e27cbd",
+          "question": "Will the price of Bitcoin be above $68,000 on December 4?",
+          "label": "68,000",
+          "yesPrice": 0.0005,
+          "volume": 17114.376446,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7397563",
+          "conditionId": "0xdff725d8484a4e3a22fee5aaf01e2e9271ecdf614f1e397069521840d4b9cd82",
+          "question": "Will the price of Bitcoin be above $70,000 on December 4?",
+          "label": "70,000",
+          "yesPrice": 0.0005,
+          "volume": 3817.115566,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "Bitcoin Breaks Above $51,000 as Price Reaches $51,270",
+        "url": "https://tokenpost.com/news/investing/68289",
+        "source": "TokenPost",
+        "publishedAt": "2026-12-04T00:36:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "81557",
+      "slug": "who-will-be-the-next-prime-minister-of-israel-after-the-next-election",
+      "title": "Prime Minister of Israel after the next election?",
+      "description": "Legislative elections are schedule to be held in Israel on October 27, 2026. \n\nThis market will resolve to the next individual who is officially appointed and sworn in as Prime Minister of Israel following the 2026 parliamentary election. If an election is called early, this market will immediately resolve to the individual who is officially appointed and sworn in after that election.\n\nTo count for resolution, the individual must be formally sworn in. Any interim or caretaker Prime Minister will not count toward the resolution of this market.\n\nIf no such Prime Minister is sworn in by December 31, 2027, 11:59 PM ET, this market will resolve to “Other”.\n\nThe primary resolution source for this market will be official information from the Government of Israel; however, a consensus of credible reporting may also be used.",
+      "endDate": "2026-10-28T03:59:00Z",
+      "volume24hr": 639580.199393,
+      "markets": [
+        {
+          "id": "682705",
+          "conditionId": "0x7586a96520578acaaaa4ea84a2582f197f84255da1f3392a7aa300386c187b37",
+          "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
+          "label": "Benjamin Netanyahu",
+          "yesPrice": 0.0985,
+          "volume": 38511232.95011701,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682708",
+          "conditionId": "0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4",
+          "question": "Will Gadi Eizenkot be the next Prime Minister of Israel?",
+          "label": "Gadi Eizenkot",
+          "yesPrice": 0.8815,
+          "volume": 13309768.132914001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682706",
+          "conditionId": "0x9ed0ecc8b8589e67967d44c4420944a41b6a6806419019a1581d514174eee9b1",
+          "question": "Will Naftali Bennett be the next Prime Minister of Israel?",
+          "label": "Naftali Bennett",
+          "yesPrice": 0.0035,
+          "volume": 6745588.200013,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682710",
+          "conditionId": "0xadffc96f54f350b3655f72fe2853c81bfd705e9703f62469e6a14782ad5d4ec0",
+          "question": "Will Avigdor Lieberman be the next Prime Minister of Israel?",
+          "label": "Avigdor Lieberman",
+          "yesPrice": 0.0025,
+          "volume": 6470190.6180960005,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682711",
+          "conditionId": "0xa653be0f150dbe055a532ea02977338bb31f49d1f723b2a48c1f67847a73cb7d",
+          "question": "Will Yossi Cohen be the next Prime Minister of Israel?",
+          "label": "Yossi Cohen",
+          "yesPrice": 0.0005,
+          "volume": 4777717.2411899995,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682721",
+          "conditionId": "0x8cbdd0c4c6061c9e5c5a94d4a474c1880d0f2ab5ee4704a64af1e77c6d0e18d0",
+          "question": "Will Amir Ohana be the next Prime Minister of Israel?",
+          "label": "Amir Ohana",
+          "yesPrice": 0.0005,
+          "volume": 3457227.859476,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682712",
+          "conditionId": "0xfcd53c97fef81c4ecad8a97c8c47fdf1ce0a54a0daeff7bae53eaa3a9af343f2",
+          "question": "Will Yair Golan be the next Prime Minister of Israel?",
+          "label": "Yair Golan",
+          "yesPrice": 0.0005,
+          "volume": 3239841.4107790003,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682714",
+          "conditionId": "0xfb2cb634e693b1758fc78b38b02754472edd728bd22eb4a7023c6f49419c73d6",
+          "question": "Will Gideon Sa’ar be the next Prime Minister of Israel?",
+          "label": "Gideon Sa’ar",
+          "yesPrice": 0.0005,
+          "volume": 2774279.3097440004,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682716",
+          "conditionId": "0x673db99d92473e9ee854b8a0ec0cff15d156e5c33a13e1e12db7266d33fde4d3",
+          "question": "Will Moshe Feiglin be the next Prime Minister of Israel?",
+          "label": "Moshe Feiglin",
+          "yesPrice": 0.0005,
+          "volume": 2646382.377388,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682709",
+          "conditionId": "0xf773a12cc13214fc493ec398f96c4ea5ec87ea4ff3b29795041d5498e314ad1e",
+          "question": "Will Benny Gantz be the next Prime Minister of Israel?",
+          "label": "Benny Gantz",
+          "yesPrice": 0.0005,
+          "volume": 2618898.435754,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682713",
+          "conditionId": "0x4bf44e9885ee8f43148458d5c9537d96c940cf48414557528358d65870131517",
+          "question": "Will Itamar Ben Gvir be the next Prime Minister of Israel?",
+          "label": "Itamar Ben Gvir",
+          "yesPrice": 0.0005,
+          "volume": 2348220.7048040004,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "682707",
+          "conditionId": "0x45a79193a66e5078a29c625e78e0d4b9a059edef8e206097c48bbfe7eaf9590e",
+          "question": "Will Yair Lapid be the next Prime Minister of Israel?",
+          "label": "Yair Lapid",
+          "yesPrice": 0.0005,
+          "volume": 2291377.797387,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "What happens next after Israel's election?",
+        "url": "https://sg.news.yahoo.com/explainer-israel-election-happens-polls-000336648.html",
+        "source": "Yahoo News Singapore",
+        "publishedAt": "2026-10-27T22:39:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1448088",
+      "slug": "jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+      "title": "Jensen Huang out as NVIDIA CEO again by...?",
+      "description": "On November 23, 2026, NVIDIA announced that its Board of Directors had reinstated Jensen Huang as President, Chief Executive Officer, and a member of the Board, effective immediately.\n\nThis market will resolve to “Yes” if Jensen Huang’s departure through resignation or removal as CEO of NVIDIA is officially announced between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to “No”.\n\nAnnouncements made before this market’s creation, including NVIDIA’s November 12, 2026 announcement of Jensen Huang’s resignation, will not qualify.\n\nThe departure will be considered to be announced when Jensen Huang, NVIDIA, or their authorized representatives publicly and definitively announce that Huang has resigned or been removed, or will resign or be removed, as CEO of NVIDIA. Such an announcement will qualify regardless of when the specified person formally leaves the position; resignation includes retiring or stepping down as CEO, including to take another role at NVIDIA, and removal includes dismissal or termination by NVIDIA’s Board of Directors.\n\nOnly announcements which are framed as announcing a departure through resignation or removal intended to be effective within 18 months of the date of the announcement will qualify (e.g., neither “I will leave office in 2 years,” nor “I will not be in office forever,” would qualify).\n\nAnnouncements of temporary leaves of absence, dated suspensions, indefinite suspensions, administrative leaves, or other temporary changes to the specified person’s duties in the specified position do not qualify.\n\nThe following do not qualify as public and definitive announcements: statements that the specified person is considering or open to departing; conditional statements that the specified person will depart only if certain conditions are met; the announcement of an offer of resignation that requires acceptance and remains pending or has been refused; media reports that the specified person plans to depart; statements made in sarcasm or jest; and statements by persons other than the specified person, the relevant authority governing the specified position, or their respective authorized representatives.\n\nIf the specified person holds the specified position on a predefined term with a scheduled end date, only announcements that they will depart the position prior to the scheduled end of their term qualify.\n\nIf the specified person formally ceases to hold the specified position before the end of their scheduled term through such a departure without a qualifying announcement, the market will resolve to “Yes” if a qualifying resignation or removal occurs by the specified date, 11:59 PM ET. If the specified person ceases to hold the specified position by any other means, this market will resolve to “No”.\n\nThe primary resolution sources for this market will be official information from Jensen Huang and NVIDIA; however, a consensus of credible reporting may also be used.",
+      "endDate": "2028-01-01T04:59:00Z",
+      "volume24hr": 602010.181336,
+      "markets": [
+        {
+          "id": "7287077",
+          "conditionId": "0x602bf4a63f17aaccf05e62a9884f6abd6f01ca41c4ceb657d34957ed22b00179",
+          "question": "Jensen Huang announced resignation or removal again by December 31, 2026?",
+          "label": "December 31, 2026",
+          "yesPrice": 0.1205,
+          "volume": 1854209.000214,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7287078",
+          "conditionId": "0x128e8e725fff25f7ab942cbdae8eca9ed287ea8efc6cfa1cc9b1230f2fca2162",
+          "question": "Jensen Huang announced resignation or removal again by March 31, 2027?",
+          "label": "March 31, 2027",
+          "yesPrice": 0.265,
+          "volume": 761661.4563879999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7287079",
+          "conditionId": "0x648d2923c599233086a8b4aebf7755212c2c97a715e7994d88afc91c1d47fd7a",
+          "question": "Jensen Huang announced resignation or removal again by December 31, 2027?",
+          "label": "December 31, 2027",
+          "yesPrice": 0.395,
+          "volume": 576494.237003,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        },
+        {
+          "id": "7390308",
+          "conditionId": "0x7984413c06173ea743fda42cd724a1b54d004620aa03111d705b304c44afabfd",
+          "question": "Jensen Huang announced resignation or removal again by June 30, 2027?",
+          "label": "June 30, 2027",
+          "yesPrice": 0.365,
+          "volume": 31931.389092999998,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.01
+        }
+      ],
+      "news": {
+        "title": "“Crashing out”: Journalist Aaron Rupar reacts as Donald Trump defends Nvidia CEO Jensen Huang after heated Senate hearing",
+        "url": "https://www.primetimer.com/features/crashing-out-aaron-rupar-reacts-as-donald-trump-defends-nvidia-ceo-jensen-huang-after-heated-senate-hearing",
+        "source": "PRIMETIMER",
+        "publishedAt": "2026-12-04T00:49:00.000Z",
+        "via": "bing"
+      }
+    },
+    {
+      "id": "1451173",
+      "slug": "elon-musk-of-tweets-november-27-december-4-2026",
+      "title": "Elon Musk # tweets November 27 - December 4, 2026?",
+      "description": "This market will resolve according to the number of times Elon Musk (@elonmusk), posts on X from November 27 12:00 PM ET to December 4, 2026 12:00 PM ET.\n\nFor the purposes of this market, only main feed posts, quote posts and reposts will count.\n\nReplies will NOT count towards the total - however, replies on the main feed such as https://x.com/elonmusk/status/1786073478711353576 will be counted by the tracker.\n\nDeleted posts will count as long as they remain available long enough to be captured by the tracker (~5 minutes).\n\nCommunity reposts which are not counted by the tracker not count toward the total.\n\nThe resolution source for this market is the 'Post Counter' figure for posts found at https://xtracker.polymarket.com. Individual posts can be viewed by clicking \"Export Data\". If the tracker does not update correctly in accordance with the rules, X itself may be used as a secondary resolution source.",
+      "endDate": "2026-12-04T17:00:00Z",
+      "volume24hr": 551650.1863630001,
+      "markets": [
+        {
+          "id": "7301925",
+          "conditionId": "0xbec594f6c0b59e55bb837ede7072c9ab3187a70bf020ce6db9ff19fad76a9bf4",
+          "question": "Will Elon Musk post 300-319 tweets from November 27 to December 4, 2026?",
+          "label": "300-319",
+          "yesPrice": 0,
+          "volume": 227694.79986900004,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301931",
+          "conditionId": "0x7f28a3e7209abf07fa7865360d68a2d8fbaba638ee02b97141f512fccb66fc73",
+          "question": "Will Elon Musk post 320-339 tweets from November 27 to December 4, 2026?",
+          "label": "320-339",
+          "yesPrice": 0,
+          "volume": 176669.62350800002,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301923",
+          "conditionId": "0x9346da5d2480994ca016ee4a16471920b8122697280e7ec79df6e1c60d48ea0f",
+          "question": "Will Elon Musk post 280-299 tweets from November 27 to December 4, 2026?",
+          "label": "280-299",
+          "yesPrice": 0,
+          "volume": 134816.105827,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301946",
+          "conditionId": "0x3d1acea3a1a8c24dffa7972ddb21a709699dfa4ed06892a192a305b37fb51916",
+          "question": "Will Elon Musk post 380-399 tweets from November 27 to December 4, 2026?",
+          "label": "380-399",
+          "yesPrice": 0.02,
+          "volume": 126280.88190899999,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301940",
+          "conditionId": "0x9b05b254a608cb891a5ca1bb06288430e91c085496a5372567a77f1165e5681c",
+          "question": "Will Elon Musk post 360-379 tweets from November 27 to December 4, 2026?",
+          "label": "360-379",
+          "yesPrice": 0.3005,
+          "volume": 122037.25689999998,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301936",
+          "conditionId": "0xeb6593a6a75ab34a67fc959fe04575ae0300e9b88b17c16156e3145910d16fcd",
+          "question": "Will Elon Musk post 340-359 tweets from November 27 to December 4, 2026?",
+          "label": "340-359",
+          "yesPrice": 0.6655,
+          "volume": 120977.811021,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301950",
+          "conditionId": "0x52b0b5cb6ee35da79c2f83e8c1260b23ef5356eb8c06534a5b80ade13dffc94e",
+          "question": "Will Elon Musk post 400-419 tweets from November 27 to December 4, 2026?",
+          "label": "400-419",
+          "yesPrice": 0.0025,
+          "volume": 117961.284545,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301955",
+          "conditionId": "0xe8afb46b92eb97ba4bc5c8c93d1b576eca9798ae25c4c2766f5835c5b9b3a201",
+          "question": "Will Elon Musk post 420-439 tweets from November 27 to December 4, 2026?",
+          "label": "420-439",
+          "yesPrice": 0.0005,
+          "volume": 113813.12757000001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301921",
+          "conditionId": "0x93cdf4301e5489760f6e3cbee3e8648071e3bff2842a0c758b5e4209ec8b3637",
+          "question": "Will Elon Musk post 260-279 tweets from November 27 to December 4, 2026?",
+          "label": "260-279",
+          "yesPrice": 0,
+          "volume": 74916.663241,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301960",
+          "conditionId": "0x1c6d43c283f814532bb37a01e726d33f986ec78cd1785c64ba4182cf087471d9",
+          "question": "Will Elon Musk post 440-459 tweets from November 27 to December 4, 2026?",
+          "label": "440-459",
+          "yesPrice": 0.0005,
+          "volume": 68387.82286300001,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301966",
+          "conditionId": "0xf9f09402632b017512689fdf067ffd18457494358cd3332520dae721c88e3bf8",
+          "question": "Will Elon Musk post 460-479 tweets from November 27 to December 4, 2026?",
+          "label": "460-479",
+          "yesPrice": 0.0005,
+          "volume": 63378.762301,
+          "active": true,
+          "closed": false,
+          "tickSize": 0.001
+        },
+        {
+          "id": "7301918",
+          "conditionId": "0x93b60ae048f95084125fb20fab5e2d584f928863174db979442e12fbeb302a2f",
+          "question": "Will Elon Musk post 240-259 tweets from November 27 to December 4, 2026?",
+          "label": "240-259",
+          "yesPrice": 0,
+          "volume": 46322.515298,
+          "active": true,
+          "closed": true,
+          "tickSize": 0.001
+        }
+      ],
+      "news": {
+        "title": "What Dogecoin Did After Elon Musk’s 2026 Posts About It",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/11/29/what-dogecoin-did-after-elon-musks-2026-posts-about-it/",
+        "source": "24/7 Wall St.",
+        "publishedAt": "2026-11-29T12:49:00.000Z",
+        "via": "bing"
+      }
+    }
+  ]
+}

@@ -7,8 +7,8 @@ export interface ArenaConfig {
   headline: string;
   description: string;
   accent: string;
-  leftAction: "SHORT" | "NO" | "PASS";
-  rightAction: "LONG" | "YES" | "BUY";
+  leftAction: "SHORT" | "NO" | "YES" | "PASS";
+  rightAction: "LONG" | "YES" | "NO" | "BUY";
   ctaLabel: string;
   artwork: "candles" | "probability-orb" | "meme-planet";
 }

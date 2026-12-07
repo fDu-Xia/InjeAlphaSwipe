@@ -101,6 +101,29 @@ test("Perp arena wires the swipe deck to Phantom behind an in-app confirmation",
   assert.match(data, /POSITION_REFRESH_MS/);
 });
 
+test("Prediction arena is wired to the lobby and signs straight from the swipe", async () => {
+  const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+  const [lobby, arena, card, back, modes] = await Promise.all([
+    read("features/app/LobbyApp.tsx"),
+    read("features/prediction/PredictionArena.tsx"),
+    read("features/prediction/components/EventCard.tsx"),
+    read("features/prediction/components/EventBack.tsx"),
+    read("features/home/config/arenaModes.ts"),
+  ]);
+  assert.match(lobby, /route\.mode === "prediction"[\s\S]*<PredictionArena/);
+  assert.equal((arena.match(/executePrediction\(/g) ?? []).length, 1);
+  // No ticket between the swipe and Phantom: the swipe distance is the stake.
+  assert.doesNotMatch(arena, /ConfirmSheet|<Sheet/);
+  assert.match(card, /swipeNotional\(dx, SWIPE_MAX_STAKE\)/);
+  assert.match(card, /Approve in Phantom/);
+  // Tap flips to the news and the AI read; both faces show the local news photo.
+  assert.match(card, /onToggleFlip\(\)/);
+  assert.match(card, /<EventBack/);
+  assert.match(back, /AI analysis/);
+  assert.match(card + back, /pickNewsImage|photo\.src/);
+  assert.match(modes, /id: "prediction"[\s\S]*?leftAction: "YES",\s*rightAction: "NO"/);
+});
+
 test("normalizes derivative minimum notional from quote-chain units", () => {
   assert.equal(
     derivativeMarginFromChainMarginToFixed({

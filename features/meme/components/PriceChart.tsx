@@ -180,7 +180,20 @@ export function PriceChart({ points, range, symbol }: { points: PricePoint[]; ra
 }
 
 /** A thumbnail of the 24h line for cards and lists. No axes, no hover. */
-export function Sparkline({ points, width = 96, height = 32 }: { points: PricePoint[]; width?: number; height?: number }) {
+export function Sparkline({
+  points,
+  width = 96,
+  height = 32,
+  area = false,
+  className = "sparkline",
+}: {
+  points: PricePoint[];
+  width?: number;
+  height?: number;
+  /** Shade the area under the line. */
+  area?: boolean;
+  className?: string;
+}) {
   if (points.length < 2) return null;
   const { high, low, changePct } = seriesStats(points);
   const span = high - low || 1;
@@ -193,13 +206,16 @@ export function Sparkline({ points, width = 96, height = 32 }: { points: PricePo
     .join("");
   return (
     <svg
-      className="sparkline"
+      className={className}
       data-direction={changePct >= 0 ? "up" : "down"}
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
+      // A shaded chart stretches to fill its box; the plain sparkline keeps its shape.
+      preserveAspectRatio={area ? "none" : undefined}
       aria-hidden="true"
     >
+      {area ? <path className="sparkline-area" d={`${d}L${width - 1},${height}L1,${height}Z`} /> : null}
       <path d={d} />
     </svg>
   );

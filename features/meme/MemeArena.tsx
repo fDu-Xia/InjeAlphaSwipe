@@ -1,13 +1,15 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AiChatSheet } from "../perp/components/AiChatSheet";
 import { BuySheet } from "./components/BuySheet";
 import { MemeCard, type MemeDecision } from "./components/MemeCard";
 import { MemeDetail } from "./components/MemeDetail";
 import { Sparkline } from "./components/PriceChart";
 import { MEME_CALLS, MEME_DATA_SOURCE, MEME_TOKENS, getToken, type MemeToken } from "./data/memeFeed";
 import {
+  BUTTON_BUY,
   buildSeries,
   formatCompactUsd,
   formatMemePrice,
@@ -52,17 +54,20 @@ function writeBag(bag: BagEntry[]) {
 
 interface MemeArenaProps {
   reducedMotion: boolean;
+  hapticsEnabled: boolean;
   onBack: () => void;
 }
 
 /**
  * The Meme arena: KOL posts about Injective meme tokens as swipe cards.
- * Right buys (paper), left passes, tap opens the token's price curve.
+ * Right buys (paper; the swipe distance is the spend), left passes, tap opens the
+ * token's price curve. Only the chart's Buy button opens the ticket.
  */
-export function MemeArena({ reducedMotion, onBack }: MemeArenaProps) {
+export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaProps) {
   const [view, setView] = useState<MemeView>("feed");
   const [detail, setDetail] = useState<string | null>(null);
   const [buying, setBuying] = useState<MemeToken | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const [exit, setExit] = useState<MemeDecision | null>(null);
   const [bag, setBag] = useState<BagEntry[]>([]);
@@ -121,36 +126,44 @@ export function MemeArena({ reducedMotion, onBack }: MemeArenaProps) {
     [reducedMotion],
   );
 
-  const sheetOpen = Boolean(buying);
+  const sheetOpen = Boolean(buying) || chatOpen;
   const locked = Boolean(exit) || sheetOpen;
 
-  const decide = useCallback(
-    (decision: MemeDecision) => {
-      if (!current || locked) return;
-      if (decision === "pass") flyOut("pass");
-      else setBuying(current.token);
+  const recordBuy = useCallback(
+    (token: MemeToken, usd: number) => {
+      const entry: BagEntry = {
+        id: `${token.symbol}-${Date.now()}`,
+        symbol: token.symbol,
+        usd,
+        entryPrice: token.priceUsd,
+        tokens: usd / token.priceUsd,
+        at: Date.now(),
+      };
+      setBag((prev) => {
+        const nextBag = [entry, ...prev];
+        writeBag(nextBag);
+        return nextBag;
+      });
+      notify(`Paper bought ${formatTokens(entry.tokens)} ${entry.symbol} for $${usd}`);
     },
-    [current, flyOut, locked],
+    [notify],
   );
 
+  // A feed buy needs no ticket: the swipe already chose the spend.
+  const decide = useCallback(
+    (decision: MemeDecision, usd: number) => {
+      if (!current || locked) return;
+      if (decision === "buy") recordBuy(current.token, usd);
+      flyOut(decision);
+    },
+    [current, flyOut, locked, recordBuy],
+  );
+
+  // The chart's Buy button still opens the ticket; buying there leaves the feed where it was.
   const confirmBuy = (usd: number) => {
     if (!buying) return;
-    const entry: BagEntry = {
-      id: `${buying.symbol}-${Date.now()}`,
-      symbol: buying.symbol,
-      usd,
-      entryPrice: buying.priceUsd,
-      tokens: usd / buying.priceUsd,
-      at: Date.now(),
-    };
-    const nextBag = [entry, ...bag];
-    setBag(nextBag);
-    writeBag(nextBag);
-    notify(`Paper bought ${formatTokens(entry.tokens)} ${entry.symbol} for $${usd}`);
-    // A buy from the feed card moves the deck on; a buy from the chart stays put.
-    const fromFeed = !detail && current?.token.symbol === buying.symbol;
+    recordBuy(buying, usd);
     setBuying(null);
-    if (fromFeed) flyOut("buy");
   };
 
   const sell = (id: string) => {
@@ -168,8 +181,8 @@ export function MemeArena({ reducedMotion, onBack }: MemeArenaProps) {
       const target = event.target as HTMLElement | null;
       const onDeck = !target || target === document.body || target.classList.contains("meme-card");
       if (!onDeck || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === "ArrowRight") decide("buy");
-      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") decide("pass");
+      if (event.key === "ArrowRight") decide("buy", BUTTON_BUY);
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") decide("pass", 0);
       else return;
       event.preventDefault();
     };
@@ -238,6 +251,8 @@ export function MemeArena({ reducedMotion, onBack }: MemeArenaProps) {
                     exit={exit}
                     locked={locked}
                     onOpen={() => setDetail(current.symbol)}
+                    onLongPress={() => setChatOpen(true)}
+                    hapticsEnabled={hapticsEnabled}
                     onDecision={decide}
                   />
                 </>
@@ -252,29 +267,6 @@ export function MemeArena({ reducedMotion, onBack }: MemeArenaProps) {
               )}
             </div>
 
-            <div className="perp-actions meme-actions" aria-label="Decide on this post" role="group">
-              <button
-                type="button"
-                className="perp-action"
-                data-action="short"
-                disabled={!current || locked}
-                onClick={() => decide("pass")}
-              >
-                <ArrowLeft aria-hidden="true" />
-                Pass
-              </button>
-              <button
-                type="button"
-                className="perp-action"
-                data-action="long"
-                disabled={!current || locked}
-                onClick={() => decide("buy")}
-              >
-                Buy
-                <ArrowRight aria-hidden="true" />
-              </button>
-            </div>
-            <p className="perp-hint">Tap a card for the price chart. KOLs and posts are fictional.</p>
           </div>
         ) : view === "board" ? (
           <div className="perp-pane" role="tabpanel" id="meme-panel-board" aria-labelledby="meme-tab-board">
@@ -374,6 +366,18 @@ export function MemeArena({ reducedMotion, onBack }: MemeArenaProps) {
       <p className="perp-toast" role="status" aria-live="polite" data-visible={toast ? "true" : undefined}>
         {toast}
       </p>
+
+      {chatOpen && current ? (
+        <AiChatSheet
+          topicId={current.id}
+          subject={`$${current.token.symbol}`}
+          subtitle={`${current.kol.name}'s post · fictional KOL`}
+          intro={`Let's talk about $${current.token.symbol}. Ask about the post, liquidity, buy pressure, or what could go wrong.`}
+          prompts={["Is this post credible?", "How thin is the liquidity?", "What is the biggest risk?"]}
+          request={{ card: { arena: "meme", id: current.id } }}
+          onClose={() => setChatOpen(false)}
+        />
+      ) : null}
 
       {buying ? <BuySheet key={buying.symbol} token={buying} onConfirm={confirmBuy} onCancel={() => setBuying(null)} /> : null}
     </div>

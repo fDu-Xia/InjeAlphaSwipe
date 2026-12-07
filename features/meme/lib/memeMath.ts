@@ -17,6 +17,11 @@ export const RANGE_MINUTES: Record<ChartRange, number> = { "1h": 60, "6h": 360, 
 /** Points drawn per range, whatever the source resolution. */
 const RANGE_POINTS: Record<ChartRange, number> = { "1h": 60, "6h": 120, "24h": 144 };
 
+/** A full-length buy swipe spends this much; shorter swipes scale down to $1. */
+export const SWIPE_MAX_BUY = 100;
+/** Spend for the right arrow key, which has no swipe distance. */
+export const BUTTON_BUY = 10;
+
 const MINUTE_MS = 60_000;
 
 /** FNV-1a: a stable 32-bit seed from a string. */

@@ -170,8 +170,23 @@
 @container (min-height: 520px) {
   .lobby .sig-front .sig-title {
     font-size: var(--text-3xl);
-    -webkit-line-clamp: 6;
+    -webkit-line-clamp: 4;
   }
+}
+
+/* The news photo: full-bleed across the top of the front face, never draggable. */
+.sig-photo {
+  flex: none;
+  display: block;
+  width: calc(100% + 2 * var(--space-md));
+  max-width: none;
+  height: clamp(112px, 34cqh, 260px);
+  margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) var(--space-sm);
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-paper-3);
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .sig-meta {
@@ -503,68 +518,6 @@
 .lobby a.text-button {
   color: var(--color-ink);
   text-decoration: none;
-}
-
-/* Decision buttons: the same two players as the lobby card */
-
-.perp-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-  padding-right: var(--space-2xs);
-}
-
-.perp-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  min-width: 0;
-  min-height: 52px;
-  padding: 0 var(--space-sm);
-  border: var(--rule-bar) solid var(--color-ink);
-  border-radius: var(--radius-card);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-}
-
-:where(.lobby) .perp-action[data-action="short"] {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  box-shadow: 3px 3px 0 var(--color-ink);
-}
-
-:where(.lobby) .perp-action[data-action="long"] {
-  background: var(--color-accent-2);
-  color: var(--color-accent-ink);
-  box-shadow: 3px 3px 0 var(--color-ink);
-}
-
-:where(.lobby) .perp-action[data-action="skip"] {
-  border-color: var(--color-rule);
-  color: var(--color-ink-2);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.perp-action:active:not(:disabled) {
-  translate: 2px 2px;
-  box-shadow: 1px 1px 0 var(--color-ink);
-}
-
-.perp-action:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.perp-hint {
-  margin-top: var(--space-xs);
-  text-align: center;
-  font-size: var(--text-xs);
-  color: var(--color-muted);
 }
 
 .perp-cleared {
@@ -1157,19 +1110,13 @@
   transition: opacity 150ms var(--ease-out);
 }
 
-.lobby[data-motion="reduced"] :is(.perp-action, .ticket-go):active {
+.lobby[data-motion="reduced"] .ticket-go:active {
   translate: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lobby .spin {
     animation-duration: 2.4s;
-  }
-}
-
-@media (max-width: 380px) {
-  .perp-action {
-    font-size: var(--text-md);
   }
 }
 

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:News="https://www.bing.com/news/search?q=fixture&amp;format=rss">
+  <channel>
+    <title>fixture - Bing News</title>
+    <link>https://www.bing.com/news/search?q=fixture</link>
+    <item>
+      <title>Fixture headline one &amp; more</title>
+      <link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=ABC&amp;url=https%3a%2f%2fexample.test%2fstory-one%3fa%3d1%26b%3d2&amp;c=1&amp;mkt=en-us</link>
+      <description>Synthetic description.</description>
+      <pubDate>Thu, 04 Dec 2025 10:30:00 GMT</pubDate>
+      <News:Source>Example Wire</News:Source>
+    </item>
+    <item>
+      <title>Fixture headline two</title>
+      <link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;url=https%3a%2f%2ffixture-daily.test%2ftwo&amp;c=2</link>
+      <pubDate>Wed, 03 Dec 2025 08:00:00 GMT</pubDate>
+      <News:Source>Fixture Daily</News:Source>
+    </item>
+  </channel>
+</rss>

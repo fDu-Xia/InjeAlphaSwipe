@@ -10,6 +10,7 @@ import { loadDemoPortfolio } from "../home/mocks/portfolio";
 import type { ArenaMode, PortfolioState } from "../home/types";
 import { MemeArena } from "../meme/MemeArena";
 import { PerpArena } from "../perp/PerpArena";
+import { PredictionArena } from "../prediction/PredictionArena";
 import { ArenaPlaceholder } from "../screens/ArenaPlaceholder";
 import { SettingsScreen } from "../screens/SettingsScreen";
 import { MeScreen, PositionsScreen, StatsScreen } from "../screens/TabScreens";
@@ -188,8 +189,20 @@ export function LobbyApp() {
               hapticsEnabled={preferences.hapticsEnabled}
               onBack={back}
             />
+          ) : route.name === "arena" && route.mode === "prediction" ? (
+            <PredictionArena
+              key="prediction"
+              reducedMotion={reducedMotion}
+              hapticsEnabled={preferences.hapticsEnabled}
+              onBack={back}
+            />
           ) : route.name === "arena" && route.mode === "meme" ? (
-            <MemeArena key="meme" reducedMotion={reducedMotion} onBack={back} />
+            <MemeArena
+              key="meme"
+              reducedMotion={reducedMotion}
+              hapticsEnabled={preferences.hapticsEnabled}
+              onBack={back}
+            />
           ) : route.name === "arena" ? (
             <ArenaPlaceholder key={route.mode} mode={route.mode} onBack={back} />
           ) : route.name === "positions" ? (
