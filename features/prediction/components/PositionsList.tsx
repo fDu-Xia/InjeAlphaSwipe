@@ -22,7 +22,11 @@ export function PositionsList({ positions }: { positions: PredictionPosition[] }
             </span>
           </div>
           <p className="pred-badge" data-mode={p.mode}>
-            {p.mode === "live" ? "Live on Injective" : "Signed · simulated fill"}
+            {p.mode === "live"
+              ? "Live on Injective"
+              : p.mode === "paper"
+                ? "Paper trade · no wallet"
+                : "Signed · simulated fill"}
           </p>
           <dl className="perp-position-facts">
             <div>
@@ -41,15 +45,20 @@ export function PositionsList({ positions }: { positions: PredictionPosition[] }
               <dt>Payout if right</dt>
               <dd>{usd(p.payout)}</dd>
             </div>
-            <div>
-              <dt>Account number</dt>
-              <dd>{p.accountNumberUsed}</dd>
-            </div>
-            <div>
-              <dt>Sequence</dt>
-              <dd>{p.sequenceUsed}</dd>
-            </div>
+            {p.mode === "paper" ? null : (
+              <>
+                <div>
+                  <dt>Account number</dt>
+                  <dd>{p.accountNumberUsed}</dd>
+                </div>
+                <div>
+                  <dt>Sequence</dt>
+                  <dd>{p.sequenceUsed}</dd>
+                </div>
+              </>
+            )}
           </dl>
+          {p.mode === "paper" ? null : (
           <dl className="pred-proof">
             <div>
               <dt>Signature</dt>
@@ -66,6 +75,7 @@ export function PositionsList({ positions }: { positions: PredictionPosition[] }
               <dd title={p.simulatedMarketId}>{p.simulatedMarketId.slice(0, 18)}…</dd>
             </div>
           </dl>
+          )}
         </li>
       ))}
     </ul>

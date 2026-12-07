@@ -1132,3 +1132,78 @@ button.list-row:hover {
     padding-top: var(--space-sm);
   }
 }
+
+/* ------------------------------------------------------------ positions screen */
+
+.pos-list {
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pos-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.pos-tag {
+  min-width: 3.4em;
+  padding: 0 var(--space-xs);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  font-size: var(--text-xs);
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.pos-tag[data-arena="perp"] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.pos-tag[data-arena="meme"] {
+  background: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+
+.pos-main,
+.pos-pnl {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pos-title {
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pos-sub {
+  overflow: hidden;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pos-pnl {
+  align-items: flex-end;
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-pnl[data-direction="up"] {
+  color: var(--color-success);
+}
+
+.pos-pnl[data-direction="down"] {
+  color: var(--color-error);
+}

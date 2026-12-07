@@ -8,7 +8,8 @@ import { EventCard, type PredictionDecision } from "./components/EventCard";
 import { PositionsList } from "./components/PositionsList";
 import { PREDICTION_DATA_SOURCE, PREDICTION_EVENTS } from "./data/predictionFeed";
 import { executePrediction } from "./lib/executePrediction";
-import { BUTTON_STAKE, isTradable } from "./lib/predictionMath";
+import { hasPhantom, newId } from "@/lib/paper-trades";
+import { BUTTON_STAKE, isTradable, quoteOrder } from "./lib/predictionMath";
 import type { PredictionMarket, PredictionPosition, Side } from "./types";
 import "../perp/perp.css";
 import "./prediction.css";
@@ -26,11 +27,12 @@ function isPosition(p: unknown): p is PredictionPosition {
     typeof x === "object" &&
     x !== null &&
     isStr(x.id) &&
-    isStr(x.signature) &&
     (x.side === "yes" || x.side === "no") &&
-    (x.mode === "simulated" || x.mode === "live") &&
-    isStr(x.accountNumberUsed) &&
-    isStr(x.sequenceUsed) &&
+    (x.mode === "paper" ||
+      ((x.mode === "simulated" || x.mode === "live") &&
+        isStr(x.signature) &&
+        isStr(x.accountNumberUsed) &&
+        isStr(x.sequenceUsed))) &&
     isStr(x.simulatedMarketId) &&
     isStr(x.eventId) &&
     typeof x.eventTitle === "string" &&
@@ -70,11 +72,7 @@ interface PredictionArenaProps {
 
 type Signing = { side: Side; stake: number };
 
-/** Phantom injects `window.phantom.ethereum` (extension and in-app browser). */
-function hasPhantom(): boolean {
-  const w = window as Window & { phantom?: { ethereum?: unknown } };
-  return Boolean(w.phantom?.ethereum);
-}
+
 
 /**
  * The Prediction arena: a news story and the markets it moves, as a swipe deck.
@@ -147,7 +145,36 @@ export function PredictionArena({ reducedMotion, hapticsEnabled, onBack }: Predi
     async (side: Side, market: PredictionMarket, stake: number) => {
       if (!current) return;
       if (!connection && !hasPhantom()) {
-        notify("Phantom not found. Install the Phantom extension or open this page in the Phantom app.");
+        // No wallet installed: record a paper trade at the shown price.
+        const quote = quoteOrder({ market, side, stake });
+        if (!quote.ok) {
+          notify(quote.reason);
+          return;
+        }
+        const position: PredictionPosition = {
+          id: newId("pred"),
+          mode: "paper",
+          signature: "",
+          accountNumberUsed: "",
+          sequenceUsed: "",
+          simulatedMarketId: market.conditionId,
+          eventId: current.id,
+          eventTitle: current.title,
+          marketLabel: market.label,
+          side,
+          shares: quote.shares,
+          avgPrice: quote.displayPrice,
+          cost: Math.round(quote.shares * quote.displayPrice * 100) / 100,
+          payout: quote.payout,
+          at: new Date().toISOString(),
+        };
+        setPositions((prev) => {
+          const nextPositions = [position, ...prev];
+          writePositions(nextPositions);
+          return nextPositions;
+        });
+        notify(`Paper ${side === "yes" ? "YES" : "NO"} $${stake} on ${market.label}. See Positions.`);
+        flyOut(side);
         return;
       }
       const id = (attempt.current += 1);

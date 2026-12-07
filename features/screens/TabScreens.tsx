@@ -4,25 +4,7 @@ import { DEMO_PROFILE } from "../home/mocks/portfolio";
 import type { PortfolioState } from "../home/types";
 import { EmptyState, ScreenHeader } from "./ScreenHeader";
 
-export function PositionsScreen() {
-  return (
-    <div className="tab-screen">
-      <ScreenHeader title="Positions" />
-      <section className="panel" aria-labelledby="pos-open">
-        <h2 id="pos-open" className="panel-title">Open positions</h2>
-        <EmptyState title="No open positions" body="Perp and Meme positions will appear here once trading is live." />
-      </section>
-      <section className="panel" aria-labelledby="pos-orders">
-        <h2 id="pos-orders" className="panel-title">Open orders</h2>
-        <EmptyState title="No open orders" body="Pending limit orders will be listed here." />
-      </section>
-      <section className="panel" aria-labelledby="pos-predictions">
-        <h2 id="pos-predictions" className="panel-title">Awaiting settlement</h2>
-        <EmptyState title="No predictions awaiting settlement" body="Your YES / NO calls will show here until their events resolve." />
-      </section>
-    </div>
-  );
-}
+export { PositionsScreen } from "./PositionsScreen";
 
 export function StatsScreen({ portfolio, hidden }: { portfolio: PortfolioState; hidden: boolean }) {
   const equity =

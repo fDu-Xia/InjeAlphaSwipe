@@ -67,7 +67,8 @@ export type Quote = {
 
 export type QuoteRejection = { ok: false; reason: string };
 
-export type PredictionMode = "simulated" | "live";
+/** "paper": no wallet, recorded locally only (demo for visitors without Phantom). */
+export type PredictionMode = "simulated" | "live" | "paper";
 
 export type PredictionPosition = {
   id: string;

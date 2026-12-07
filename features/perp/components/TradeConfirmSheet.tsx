@@ -14,6 +14,8 @@ interface TradeConfirmSheetProps {
   maxNotional: number;
   leverage: number;
   connected: boolean;
+  /** No wallet installed: the order is recorded as a paper trade at a demo price. */
+  paper?: boolean;
   walletBusy: boolean;
   submitting: boolean;
   error: string;
@@ -34,6 +36,7 @@ export function TradeConfirmSheet({
   maxNotional,
   leverage,
   connected,
+  paper = false,
   walletBusy,
   submitting,
   error,
@@ -89,10 +92,17 @@ export function TradeConfirmSheet({
           </div>
         </dl>
 
+        {paper ? (
+          <p className="ticket-risk" role="note">
+            Paper trade: no wallet is connected, so this is recorded in Positions at a demo price. Nothing is
+            signed or sent.
+          </p>
+        ) : (
         <p className="ticket-risk" role="note">
           Real funds. Leverage magnifies losses and the position can be liquidated. The fill price can differ from
           the last trade. News and AI notes are research, not advice.
         </p>
+        )}
 
         {error ? (
           <p className="ticket-error" role="alert">
@@ -104,7 +114,11 @@ export function TradeConfirmSheet({
           <button type="button" className="text-button" onClick={onCancel} disabled={submitting} data-autofocus>
             Cancel
           </button>
-          {connected ? (
+          {paper ? (
+            <button type="button" className="ticket-go" onClick={() => onConfirm(notional)}>
+              Paper trade
+            </button>
+          ) : connected ? (
             <button
               type="button"
               className="ticket-go"

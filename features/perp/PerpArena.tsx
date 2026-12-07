@@ -8,6 +8,18 @@ import {
   type DerivativePosition,
   type OrderSide,
 } from "@/lib/injective-client";
+import {
+  STORAGE_KEYS,
+  hasPhantom,
+  isPerpPaper,
+  newId,
+  perpDemoMark,
+  perpPaperPnl,
+  readList,
+  writeList,
+  type PerpPaperPosition,
+} from "@/lib/paper-trades";
+import { PerpPaperPositions } from "./components/PerpPaperPositions";
 import { SignalCard } from "./components/SignalCard";
 import { SignalChatSheet } from "./components/SignalChatSheet";
 import { PerpPositions, positionKey } from "./components/PerpPositions";
@@ -19,6 +31,7 @@ import {
   MAX_NOTIONAL_CAP,
   MIN_NOTIONAL,
   formatNotional,
+  formatPnl,
   shortAddress,
   type SwipeDecision,
 } from "./lib/perpMath";
@@ -102,6 +115,25 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
   const [closingKey, setClosingKey] = useState("");
   const exitTimer = useRef(0);
 
+  /* ---------- paper trading (no Phantom installed) ---------- */
+  const [paper, setPaper] = useState<PerpPaperPosition[]>([]);
+  const [phantomInstalled, setPhantomInstalled] = useState(true);
+  useEffect(() => {
+    // Read after mount so server and first client render agree.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPaper(readList(STORAGE_KEYS.perp, isPerpPaper));
+    setPhantomInstalled(hasPhantom());
+  }, []);
+  const paperMode = !wallet.address && !phantomInstalled;
+  const savePaper = (next: PerpPaperPosition[]) => {
+    setPaper(next);
+    writeList(STORAGE_KEYS.perp, next);
+  };
+  const closePaper = (position: PerpPaperPosition, mark: number) => {
+    savePaper(paper.filter((p) => p.id !== position.id));
+    notify(`Paper closed ${position.symbol} at ${formatPnl(perpPaperPnl(position, mark))}`);
+  };
+
   useEffect(
     () => () => {
       window.clearTimeout(exitTimer.current);
@@ -140,6 +172,23 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
 
   const confirmOrder = async (notional: number) => {
     if (!current || !pending || submitting) return;
+    if (paperMode) {
+      const position: PerpPaperPosition = {
+        id: newId("perp"),
+        symbol: current.marketQuery,
+        marketLabel: current.marketLabel,
+        side: pending.side,
+        notional,
+        leverage: setup.leverage,
+        entryPrice: perpDemoMark(current.marketQuery),
+        at: Date.now(),
+      };
+      savePaper([position, ...paper]);
+      setPending(null);
+      notify(`Paper ${pending.side === "long" ? "Long" : "Short"} ${current.marketQuery} $${formatNotional(notional)}. See Positions.`);
+      flyOut(pending.side);
+      return;
+    }
     if (!wallet.address) {
       setOrderError("Connect Phantom first.");
       return;
@@ -289,6 +338,13 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
 
           </div>
         ) : view === "positions" ? (
+          <>
+          {paper.length ? (
+            <div className="perp-pane">
+              <PerpPaperPositions positions={paper} onClose={closePaper} />
+            </div>
+          ) : null}
+          {paperMode && paper.length ? null : (
           <PerpPositions
             connected={Boolean(wallet.address)}
             positions={positions}
@@ -298,6 +354,8 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
             onOpenSetup={() => setView("setup")}
             onOpenDeck={() => setView("deck")}
           />
+          )}
+          </>
         ) : (
           <PerpSetup
             connection={wallet.connection}
@@ -325,6 +383,7 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
           maxNotional={setup.maxNotional}
           leverage={setup.leverage}
           connected={Boolean(wallet.address)}
+          paper={paperMode}
           walletBusy={wallet.busy}
           submitting={submitting}
           error={orderError}
