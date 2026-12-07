@@ -20,7 +20,6 @@ import {
   getCardTransform,
   getTargetPosition,
   modeIndexOf,
-  nearestLogicalFor,
   resolveAxis,
   velocityFromSamples,
   type Axis,
@@ -314,12 +313,7 @@ export function useArenaCarousel(options: UseArenaCarouselOptions) {
 
   const step = useCallback((direction: 1 | -1) => select(targetRef.current + direction), [select]);
 
-  const selectMode = useCallback(
-    (modeIndex: number) => select(nearestLogicalFor(targetRef.current, modeIndex)),
-    [select],
-  );
-
-  /** Mode navigation is only allowed at rest so the CTA always matches the centre card. */
+  /** Mode navigation is only allowed at rest so Enter always matches the centre card. */
   const canEnter = useCallback(
     () => phaseRef.current === "idle" && dragRef.current?.axis !== "horizontal",
     [],
@@ -355,7 +349,6 @@ export function useArenaCarousel(options: UseArenaCarouselOptions) {
     registerCard,
     select,
     step,
-    selectMode,
     canEnter,
     shouldIgnoreClick,
   };

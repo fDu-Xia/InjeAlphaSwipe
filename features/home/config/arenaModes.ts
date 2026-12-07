@@ -11,7 +11,6 @@ export const ARENA_MODES: readonly ArenaConfig[] = [
     accent: homeDesignTokens.color.accent,
     leftAction: "SHORT",
     rightAction: "LONG",
-    ctaLabel: "Enter Perp",
     artwork: "candles",
   },
   {
@@ -23,7 +22,6 @@ export const ARENA_MODES: readonly ArenaConfig[] = [
     accent: homeDesignTokens.color.accent,
     leftAction: "YES",
     rightAction: "NO",
-    ctaLabel: "Enter Prediction",
     artwork: "probability-orb",
   },
   {
@@ -35,7 +33,6 @@ export const ARENA_MODES: readonly ArenaConfig[] = [
     accent: homeDesignTokens.color.accent,
     leftAction: "PASS",
     rightAction: "BUY",
-    ctaLabel: "Enter Meme",
     artwork: "meme-planet",
   },
 ];

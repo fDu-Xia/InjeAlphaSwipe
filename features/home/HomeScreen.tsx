@@ -2,8 +2,6 @@
 
 import { useCallback } from "react";
 import { ArenaCarousel } from "./components/ArenaCarousel";
-import { ArenaCTA } from "./components/ArenaCTA";
-import { ArenaPagination } from "./components/ArenaPagination";
 import { HomeHeader } from "./components/HomeHeader";
 import { PortfolioSummaryCard } from "./components/PortfolioSummary";
 import { ARENA_MODES } from "./config/arenaModes";
@@ -38,8 +36,8 @@ export function HomeScreen(props: HomeScreenProps) {
   const activeConfig = ARENA_MODES[carousel.activeModeIndex];
   const { canEnter } = carousel;
 
-  // CTA and centre card share one guarded entry: ignored while dragging or
-  // settling, so the arena entered always matches the committed centre card.
+  // Entry is guarded: ignored while dragging or settling, so the arena
+  // entered always matches the committed centre card.
   const enter = useCallback(() => {
     if (!canEnter()) return;
     onEnterArena(activeConfig.id);
@@ -66,13 +64,9 @@ export function HomeScreen(props: HomeScreenProps) {
       <div className="home-intro-b">
         <ArenaCarousel carousel={carousel} onEnter={enter} />
       </div>
-      <ArenaPagination activeModeIndex={carousel.activeModeIndex} onSelect={carousel.selectMode} />
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {`${activeConfig.label}, ${activeConfig.index + 1} of ${ARENA_MODES.length} selected`}
       </p>
-      <div className="arena-cta-wrap">
-        <ArenaCTA config={activeConfig} onPress={enter} />
-      </div>
     </div>
   );
 }

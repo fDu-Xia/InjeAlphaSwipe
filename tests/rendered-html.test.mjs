@@ -34,9 +34,9 @@ test("server-renders the Game Lobby home", async () => {
   assert.match(html, /Choose your arena/);
   assert.match(html, /Total balance/);
   assert.match(html, />\s*Demo\s*</, "demo data must be labelled");
-  assert.match(html, /Swipe to switch modes/);
-  assert.match(html, /Enter Perp/, "Perp is selected by default");
-  for (const mode of ["Perp", "Prediction", "Meme"]) assert.match(html, new RegExp(`class="arena-segment"[^>]*>${mode}<`));
+  assert.match(html, /Perp, 1 of 3 selected/, "Perp is selected by default");
+  // The carousel is the only mode switcher: no segment tabs, hint or CTA under it.
+  assert.doesNotMatch(html, /Swipe to switch modes|>Enter Perp<|arena-pagination|arena-cta/);
   // Hallmark floor: no ordinal eyebrows, no tracked-caps labels, no dot-joined hints.
   assert.doesNotMatch(html, /01 \/ PERP|TOTAL BALANCE| · LONG/);
   for (const hint of ["SHORT", "LONG", "NO", "YES", "PASS", "BUY"]) assert.match(html, new RegExp(hint));

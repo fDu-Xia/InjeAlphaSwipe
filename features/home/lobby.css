@@ -334,7 +334,6 @@
   display: flex;
   flex: 1 1 0;
   min-height: 300px;
-  max-height: 400px;
   margin-top: var(--space-sm);
 }
 
@@ -377,7 +376,7 @@
   display: flex;
   flex-direction: column;
   width: min(72%, 320px);
-  height: min(340px, calc(100% - 48px));
+  height: min(390px, calc(100% - 80px));
   padding: var(--space-md);
   border-radius: var(--radius-card);
   text-align: left;
@@ -511,22 +510,7 @@
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Pagination: the arenas by name, the current one lit like a menu cursor */
-
-.arena-pagination {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-xs);
-  padding: var(--space-md) var(--space-md) 0;
-}
-
-.arena-segments {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: var(--rule-bar) solid var(--color-rule);
-  border-radius: var(--radius-card);
-}
+/* Segment buttons: used by the arena tab rows */
 
 .arena-segment {
   min-height: 44px;
@@ -548,49 +532,6 @@
 .arena-segment[aria-current="true"] {
   background: var(--color-accent);
   color: var(--color-accent-ink);
-}
-
-.arena-swipe-hint {
-  text-align: center;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-/* The press surface */
-
-.arena-cta-wrap {
-  padding: var(--space-md) var(--space-md) var(--space-xs);
-}
-
-.arena-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(100% - 6px);
-  height: 52px;
-  border-radius: var(--radius-card);
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--color-accent-ink);
-  background: var(--color-accent);
-  border: var(--rule-bar) solid var(--color-ink);
-  box-shadow: var(--shadow-card);
-  transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-}
-
-.arena-cta:hover {
-  translate: -1px -1px;
-  box-shadow: 7px 7px 0 var(--color-pop);
-}
-
-.arena-cta:active {
-  translate: 4px 4px;
-  box-shadow: 2px 2px 0 var(--color-pop);
-}
-
-.arena-cta:focus-visible {
-  outline-color: var(--color-ink);
-  outline-offset: 4px;
 }
 
 /* First visit only; returning to Home doesn't replay it. */
@@ -1097,8 +1038,6 @@ button.list-row:hover {
   animation: lb-fade-in 150ms var(--ease-out) both;
 }
 
-.lobby[data-motion="reduced"] .arena-cta:hover,
-.lobby[data-motion="reduced"] .arena-cta:active,
 .lobby[data-motion="reduced"] .text-button:hover,
 .lobby[data-motion="reduced"] .text-button:active {
   translate: none;
@@ -1109,8 +1048,6 @@ button.list-row:hover {
     animation: none;
   }
 
-  .arena-cta:hover,
-  .arena-cta:active,
   .text-button:hover,
   .text-button:active {
     translate: none;
@@ -1126,10 +1063,6 @@ button.list-row:hover {
 
   .home-intro-b {
     min-height: 280px;
-  }
-
-  .arena-cta-wrap {
-    padding-top: var(--space-sm);
   }
 }
 

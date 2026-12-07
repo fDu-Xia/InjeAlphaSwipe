@@ -9,7 +9,6 @@ export interface ArenaConfig {
   accent: string;
   leftAction: "SHORT" | "NO" | "YES" | "PASS";
   rightAction: "LONG" | "YES" | "NO" | "BUY";
-  ctaLabel: string;
   artwork: "candles" | "probability-orb" | "meme-planet";
 }
 
