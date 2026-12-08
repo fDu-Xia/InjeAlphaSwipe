@@ -20,12 +20,20 @@ hash-based (`#/arena/perp`, `#/positions`, `#/stats`, `#/me`, `#/settings`).
 Entering Perp opens the live news-signal deck, restyled in the lobby's Arcade
 theme (`features/perp/`). The direction matches the lobby card: **swipe right
 = LONG, swipe left = SHORT, up = skip**; arrow keys and the Short / Skip / Long
-buttons do the same. Tap a card for research, hold it for Signal AI. A swipe
-never places an order by itself: it opens a confirmation sheet (size, leverage,
-margin, fees, risk, Cancel), and only "Approve in Phantom" builds the order,
-which Phantom then asks you to sign. The arena also has live Positions (10s
-refresh, two-step close) and Setup (Phantom, max notional, leverage).
-Prediction and Meme remain previews.
+buttons do the same. Tap a card for research, hold it for Signal AI. A long or
+short swipe trades at once (the swipe distance is the size): AlphaSwipe builds
+the Injective order and Phantom asks you to sign it. Phantom's signature
+request is the only confirmation.
+
+Demo execution: by default (`PERP_EXECUTION = "signed"` in
+`features/perp/PerpArena.tsx`) every trade in every arena is signed in Phantom
+and never broadcast, so no funds move; fills are recorded locally. Every
+arena signs one standard EIP-712 `Order` (`lib/wallet-sign.ts`); Perp prices it
+from the live Injective Mainnet market and includes the market id and quantity.
+Injective's own EIP-712 tx format is not used for demo signing: its domain types
+`verifyingContract`/`salt` as `string`, which Phantom rejects as invalid params.
+Without Phantom installed, trades are paper. Set `PERP_EXECUTION = "live"` to
+broadcast perp orders to Injective Mainnet.
 
 The original feed is still served unchanged at `/signals` (note: it uses the
 older left = long / right = short direction).

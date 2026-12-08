@@ -87,7 +87,7 @@ test("the bundled snapshot only lists tokens with usable market data", async () 
   }
 });
 
-test("a buy swipe sizes the paper buy from $1 at the trigger to the max at a full swipe", async () => {
+test("a buy swipe sizes the buy from $1 at the trigger to the max at a full swipe", async () => {
   assert.equal(swipeNotional(SWIPE.triggerPx, SWIPE_MAX_BUY), 1);
   assert.equal(swipeNotional(SWIPE.fullSizePx, SWIPE_MAX_BUY), SWIPE_MAX_BUY);
   assert.ok(BUTTON_BUY >= 1 && BUTTON_BUY <= SWIPE_MAX_BUY);
@@ -95,7 +95,8 @@ test("a buy swipe sizes the paper buy from $1 at the trigger to the max at a ful
   const [arena, card] = await Promise.all([read("features/meme/MemeArena.tsx"), read("features/meme/components/MemeCard.tsx")]);
   assert.match(card, /onDecision\("buy", swipeNotional\(dx, SWIPE_MAX_BUY\)\)/);
   // The feed buys straight from the swipe; only the chart's Buy button opens the ticket.
-  assert.match(arena, /if \(decision === "buy"\) recordBuy\(current\.token, usd\)/);
+  assert.match(arena, /void buy\(token, usd\)\.then/);
+  assert.match(arena, /signOrderTicket\(/);
   assert.equal((arena.match(/setBuying\(detailToken\)/g) ?? []).length, 1);
   assert.doesNotMatch(arena, /setBuying\(current/);
 });

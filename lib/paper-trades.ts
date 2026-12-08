@@ -1,14 +1,76 @@
 /**
  * Demo paper trading for visitors without Phantom. Every arena keeps its own list in
  * localStorage; the lobby's Positions screen reads them all back through here.
+ * Positions whose order was signed in Phantom (never broadcast) carry the signature.
  * Nothing in this file signs, sends or connects anything.
  */
 
-/** Phantom injects `window.phantom.ethereum` (extension and in-app browser). */
+type MaybeProvider = { isPhantom?: boolean } | undefined;
+type WalletWindow = Window & {
+  phantom?: { ethereum?: unknown; solana?: unknown };
+  ethereum?: MaybeProvider & { providers?: MaybeProvider[] };
+};
+
+/** Phantom's EVM provider as announced over EIP-6963 (rdns "app.phantom"). */
+let announcedPhantom = false;
+if (typeof window !== "undefined") {
+  window.addEventListener("eip6963:announceProvider", (event) => {
+    const detail = (event as CustomEvent<{ info?: { rdns?: string; name?: string } }>).detail;
+    if (detail?.info?.rdns === "app.phantom" || /phantom/i.test(detail?.info?.name ?? "")) announcedPhantom = true;
+  });
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+}
+
+/**
+ * True when Phantom's Ethereum provider is reachable on this page: the
+ * `window.phantom.ethereum` global, an `isPhantom` provider on `window.ethereum`
+ * (or its `providers` list), or an EIP-6963 announcement.
+ */
 export function hasPhantom(): boolean {
   if (typeof window === "undefined") return false;
-  const w = window as Window & { phantom?: { ethereum?: unknown } };
-  return Boolean(w.phantom?.ethereum);
+  const w = window as WalletWindow;
+  return Boolean(
+    w.phantom?.ethereum ||
+      w.ethereum?.isPhantom ||
+      w.ethereum?.providers?.some((p) => p?.isPhantom) ||
+      announcedPhantom,
+  );
+}
+
+/**
+ * Why Phantom cannot sign on this page, or "" when it can (or when no Phantom
+ * is installed at all, which is a plain paper-trading visitor).
+ */
+export function phantomBlockedReason(): string {
+  if (typeof window === "undefined" || hasPhantom()) return "";
+  const w = window as WalletWindow;
+  if (w.phantom?.solana) {
+    return "Phantom is installed but its Ethereum network is off. Turn on Ethereum in Phantom settings, reload, and swipe again.";
+  }
+  if (!window.isSecureContext) {
+    return "Phantom was not detected on this page. Wallets may not load on plain http; open the app over https and swipe again.";
+  }
+  return "";
+}
+
+/** Phones and tablets: no browser extension can inject a wallet there. */
+export function isMobileBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+/**
+ * On a phone browser without a wallet, reopen this page inside Phantom's in-app
+ * browser (Phantom's universal link), where Phantom can sign. Returns true when
+ * it navigated away, so the caller must not record anything.
+ */
+export function openInPhantom(): boolean {
+  if (typeof window === "undefined" || hasPhantom() || !isMobileBrowser()) return false;
+  const here = window.location.href;
+  window.location.href = `https://phantom.app/ul/browse/${encodeURIComponent(here)}?ref=${encodeURIComponent(
+    window.location.origin,
+  )}`;
+  return true;
 }
 
 export const STORAGE_KEYS = {
@@ -50,6 +112,8 @@ export type PerpPaperPosition = {
   leverage: number;
   entryPrice: number;
   at: number;
+  /** Phantom signature of the order, when one was signed (demo: never broadcast). */
+  signature?: string;
 };
 
 export function isPerpPaper(x: unknown): x is PerpPaperPosition {

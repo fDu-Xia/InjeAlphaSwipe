@@ -1,16 +1,14 @@
 "use client";
 
 /**
- * Simulated execution: Phantom signs a real v1beta1 MsgCreateBinaryOptionsMarketOrder,
- * the signed order is never sent anywhere, and the fill is simulated locally at the
+ * Simulated execution: Phantom signs a standard EIP-712 order carrying the quote
+ * (see lib/wallet-sign.ts for why not Injective's own EIP-712 tx format), the
+ * signature is never sent anywhere, and the fill is simulated locally at the
  * displayed price (shares come from the slippage-padded worst price, so the signed
  * margin always covers the fill).
  */
 
-import {
-  buildBinaryOptionsMarketOrderMsg,
-  signBinaryOptionsOrder,
-} from "@/lib/injective-binary-options";
+import { signOrderTicket } from "@/lib/wallet-sign";
 import { quoteOrder } from "./predictionMath";
 import type { PredictionExecutionResult, PredictionOrderInput } from "./executePrediction";
 
@@ -34,13 +32,15 @@ export async function executeSimulated(input: PredictionOrderInput): Promise<Pre
 
   // The Polymarket conditionId stands in for a market id. It is not an Injective market.
   const simulatedMarketId = input.market.conditionId;
-  const msg = await buildBinaryOptionsMarketOrderMsg({
-    marketId: simulatedMarketId,
-    injectiveAddress: input.connection.injectiveAddress,
-    quote,
-    scaleDecimals: SIM_MARKET.scaleDecimals,
+  const sideLabel = input.side === "yes" ? "YES" : "NO";
+  const signature = await signOrderTicket(input.connection, {
+    action: "Buy prediction shares",
+    market: `${input.event.title}: ${input.market.label}`,
+    side: sideLabel,
+    amountUsd: quote.margin,
+    price: quote.worstCostPerShare,
+    details: `${quote.shares} ${sideLabel} shares, pays $${quote.payout} if right. Market ${simulatedMarketId}`,
   });
-  const signed = await signBinaryOptionsOrder({ connection: input.connection, msgs: msg });
 
   const avgPrice = quote.displayPrice;
   return {
@@ -49,9 +49,9 @@ export async function executeSimulated(input: PredictionOrderInput): Promise<Pre
     position: {
       id: newPositionId(),
       mode: "simulated",
-      signature: signed.signature,
-      accountNumberUsed: signed.accountNumberUsed,
-      sequenceUsed: signed.sequenceUsed,
+      signature,
+      accountNumberUsed: "",
+      sequenceUsed: "",
       simulatedMarketId,
       eventId: input.event.id,
       eventTitle: input.event.title,

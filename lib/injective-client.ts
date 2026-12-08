@@ -4,7 +4,7 @@
 
 export type OrderSide = "long" | "short";
 
-type PlaceOrderInput = {
+export type PlaceOrderInput = {
   injectiveAddress: string;
   marketQuery: string;
   side: OrderSide;
@@ -596,9 +596,11 @@ async function broadcastDerivativeOrder(
   return response;
 }
 
-export async function placeDerivativeMarketOrder(
-  input: PlaceOrderInput,
-): Promise<PlaceOrderResult> {
+/**
+ * Builds the MsgCreateDerivativeMarketOrder for a market order at the best Mainnet
+ * level. Nothing is signed or sent here.
+ */
+export async function buildDerivativeMarketOrder(input: PlaceOrderInput) {
   const modules = await loadInjectiveModules();
   const injectiveAddress = input.injectiveAddress;
   const markets = await fetchMarkets(modules);
@@ -654,20 +656,36 @@ export async function placeDerivativeMarketOrder(
     }),
   });
 
+  return {
+    msg,
+    endpoints,
+    marketId: String(market.marketId),
+    ticker: String(market.ticker),
+    price: Number(allowedPrice),
+    quantity: Number(allowedQuantity),
+    notional: actualNotional,
+  };
+}
+
+export async function placeDerivativeMarketOrder(
+  input: PlaceOrderInput,
+): Promise<PlaceOrderResult> {
+  const modules = await loadInjectiveModules();
+  const order = await buildDerivativeMarketOrder(input);
   const response = await broadcastDerivativeOrder(
     modules,
-    injectiveAddress,
-    endpoints,
-    msg,
+    input.injectiveAddress,
+    order.endpoints,
+    order.msg,
   );
 
   return {
     txHash: response.txHash,
-    ticker: market.ticker,
-    price: Number(allowedPrice),
-    quantity: Number(allowedQuantity),
-    notional: actualNotional,
-    injectiveAddress,
+    ticker: order.ticker,
+    price: order.price,
+    quantity: order.quantity,
+    notional: order.notional,
+    injectiveAddress: input.injectiveAddress,
   };
 }
 

@@ -8,7 +8,7 @@ import { EventCard, type PredictionDecision } from "./components/EventCard";
 import { PositionsList } from "./components/PositionsList";
 import { PREDICTION_DATA_SOURCE, PREDICTION_EVENTS } from "./data/predictionFeed";
 import { executePrediction } from "./lib/executePrediction";
-import { hasPhantom, newId } from "@/lib/paper-trades";
+import { hasPhantom, newId, openInPhantom, phantomBlockedReason } from "@/lib/paper-trades";
 import { BUTTON_STAKE, isTradable, quoteOrder } from "./lib/predictionMath";
 import type { PredictionMarket, PredictionPosition, Side } from "./types";
 import "../perp/perp.css";
@@ -144,8 +144,17 @@ export function PredictionArena({ reducedMotion, hapticsEnabled, onBack }: Predi
   const placeOrder = useCallback(
     async (side: Side, market: PredictionMarket, stake: number) => {
       if (!current) return;
+      if (!connection && openInPhantom()) {
+        notify("Opening Phantom to sign this trade…");
+        return;
+      }
+      const blocked = connection ? "" : phantomBlockedReason();
+      if (blocked) {
+        notify(blocked);
+        return;
+      }
       if (!connection && !hasPhantom()) {
-        // No wallet installed: record a paper trade at the shown price.
+        // Desktop without a wallet: record a paper trade at the shown price.
         const quote = quoteOrder({ market, side, stake });
         if (!quote.ok) {
           notify(quote.reason);
@@ -320,10 +329,10 @@ export function PredictionArena({ reducedMotion, hapticsEnabled, onBack }: Predi
                 </>
               ) : (
                 <div className="panel perp-cleared">
-                  <p className="perp-cleared-title">Deck cleared</p>
+                  <p className="perp-cleared-title">All events reviewed</p>
                   <p className="empty-body">You went through every event. Check your Positions or run the deck again.</p>
                   <button type="button" className="text-button perp-pane-action" onClick={() => setIndex(0)}>
-                    Run it again
+                    Start over
                   </button>
                 </div>
               )}

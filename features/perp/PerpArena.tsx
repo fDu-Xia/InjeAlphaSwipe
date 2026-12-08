@@ -11,6 +11,8 @@ import {
 import {
   STORAGE_KEYS,
   hasPhantom,
+  openInPhantom,
+  phantomBlockedReason,
   isPerpPaper,
   newId,
   perpDemoMark,
@@ -19,12 +21,12 @@ import {
   writeList,
   type PerpPaperPosition,
 } from "@/lib/paper-trades";
+import { isUserRejectionError, signOrderTicket, signPerpOrder } from "@/lib/wallet-sign";
 import { PerpPaperPositions } from "./components/PerpPaperPositions";
 import { SignalCard } from "./components/SignalCard";
 import { SignalChatSheet } from "./components/SignalChatSheet";
 import { PerpPositions, positionKey } from "./components/PerpPositions";
 import { PerpSetup } from "./components/PerpSetup";
-import { TradeConfirmSheet } from "./components/TradeConfirmSheet";
 import { usePerpPositions, usePhantomWallet, useSignalDeck } from "./hooks/usePerpData";
 import {
   MAX_LEVERAGE,
@@ -65,6 +67,14 @@ function readSetup(): SetupPrefs {
 
 const errorText = (error: unknown, fallback: string) => (error instanceof Error ? error.message : fallback);
 
+/**
+ * How a swipe executes once Phantom is available.
+ * - "signed" (default, demo): Phantom signs the Injective order, nothing is broadcast,
+ *   and the fill is recorded locally. No funds move.
+ * - "live": the signed order is broadcast to Injective Mainnet.
+ */
+const PERP_EXECUTION = "signed" as "signed" | "live";
+
 interface PerpArenaProps {
   reducedMotion: boolean;
   hapticsEnabled: boolean;
@@ -73,8 +83,8 @@ interface PerpArenaProps {
 
 /**
  * The Perp arena: headline cards you swipe right to go long or left to go
- * short on Injective Mainnet. Every order passes the in-app confirmation and
- * then Phantom's own approval.
+ * short. A swipe trades at once: the swipe distance is the size, and Phantom's
+ * signature request is the only confirmation.
  */
 export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaProps) {
   const [view, setView] = useState<PerpView>("deck");
@@ -109,9 +119,8 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
   const [flipped, setFlipped] = useState(false);
   const [exit, setExit] = useState<SwipeDecision | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
-  const [pending, setPending] = useState<{ side: OrderSide; notional: number } | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [orderError, setOrderError] = useState("");
+  const [signing, setSigning] = useState<{ side: OrderSide; notional: number } | null>(null);
+  const attempt = useRef(0);
   const [closingKey, setClosingKey] = useState("");
   const exitTimer = useRef(0);
 
@@ -125,13 +134,39 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
     setPhantomInstalled(hasPhantom());
   }, []);
   const paperMode = !wallet.address && !phantomInstalled;
-  const savePaper = (next: PerpPaperPosition[]) => {
-    setPaper(next);
-    writeList(STORAGE_KEYS.perp, next);
-  };
-  const closePaper = (position: PerpPaperPosition, mark: number) => {
-    savePaper(paper.filter((p) => p.id !== position.id));
-    notify(`Paper closed ${position.symbol} at ${formatPnl(perpPaperPnl(position, mark))}`);
+  const closePaper = async (position: PerpPaperPosition, mark: number) => {
+    if (closingKey) return;
+    const pnl = formatPnl(perpPaperPnl(position, mark));
+    if (position.signature) {
+      // A signed position is closed the same way it was opened: Phantom signs, nothing is sent.
+      setClosingKey(position.id);
+      try {
+        const active = wallet.connection ?? (await wallet.connect());
+        if (!active) return;
+        await signOrderTicket(active, {
+          action: `Close ${position.leverage}x perp`,
+          market: position.marketLabel,
+          side: position.side === "long" ? "Sell (close long)" : "Buy (close short)",
+          amountUsd: position.notional,
+          price: mark,
+        });
+      } catch (error) {
+        notify(isUserRejectionError(error) ? "Signature rejected. Position kept." : errorText(error, "Close failed"));
+        return;
+      } finally {
+        setClosingKey("");
+      }
+    }
+    setPaper((prev) => {
+      const next = prev.filter((p) => p.id !== position.id);
+      writeList(STORAGE_KEYS.perp, next);
+      return next;
+    });
+    notify(
+      position.signature
+        ? `Closed ${position.symbol} at ${pnl}, signed in Phantom. Demo fill.`
+        : `Paper closed ${position.symbol} at ${pnl}`,
+    );
   };
 
   useEffect(
@@ -157,64 +192,114 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
     [deck, reducedMotion],
   );
 
-  const decide = useCallback(
-    (decision: SwipeDecision, notional: number) => {
-      if (!current || exit || pending || chatOpen) return;
-      if (decision === "skip") {
-        flyOut("skip");
-        return;
-      }
-      setOrderError("");
-      setPending({ side: decision, notional });
-    },
-    [chatOpen, current, exit, flyOut, pending],
-  );
-
-  const confirmOrder = async (notional: number) => {
-    if (!current || !pending || submitting) return;
-    if (paperMode) {
+  const recordPosition = useCallback(
+    (side: OrderSide, notional: number, signature?: string) => {
+      if (!current) return;
       const position: PerpPaperPosition = {
         id: newId("perp"),
         symbol: current.marketQuery,
         marketLabel: current.marketLabel,
-        side: pending.side,
+        side,
         notional,
         leverage: setup.leverage,
         entryPrice: perpDemoMark(current.marketQuery),
         at: Date.now(),
+        ...(signature ? { signature } : {}),
       };
-      savePaper([position, ...paper]);
-      setPending(null);
-      notify(`Paper ${pending.side === "long" ? "Long" : "Short"} ${current.marketQuery} $${formatNotional(notional)}. See Positions.`);
-      flyOut(pending.side);
-      return;
-    }
-    if (!wallet.address) {
-      setOrderError("Connect Phantom first.");
-      return;
-    }
-    setSubmitting(true);
-    setOrderError("");
-    try {
-      const result = await placeDerivativeMarketOrder({
-        injectiveAddress: wallet.address,
-        marketQuery: current.marketQuery,
-        side: pending.side,
-        notional,
-        maxNotional: setup.maxNotional,
-        leverage: setup.leverage,
+      setPaper((prev) => {
+        const next = [position, ...prev];
+        writeList(STORAGE_KEYS.perp, next);
+        return next;
       });
-      const sideLabel = pending.side === "long" ? "Long" : "Short";
-      setPending(null);
-      notify(`${sideLabel} ${result.ticker} for $${formatNotional(result.notional)} sent, tx ${result.txHash.slice(0, 10)}…`);
-      flyOut(pending.side);
-      void positions.refresh(result.injectiveAddress);
-    } catch (error) {
-      setOrderError(errorText(error, "Order submission failed"));
-    } finally {
-      setSubmitting(false);
-    }
+    },
+    [current, setup.leverage],
+  );
+
+  const { connection, connect } = wallet;
+  const refreshPositions = positions.refresh;
+  const execute = useCallback(
+    async (side: OrderSide, notional: number) => {
+      if (!current) return;
+      const sideLabel = side === "long" ? "Long" : "Short";
+      if (!connection && openInPhantom()) {
+        notify("Opening Phantom to sign this trade…");
+        return;
+      }
+      const blocked = connection ? "" : phantomBlockedReason();
+      if (blocked) {
+        notify(blocked);
+        return;
+      }
+      if (!connection && !hasPhantom()) {
+        // Desktop without a wallet: nothing can sign, so record a paper trade.
+        recordPosition(side, notional);
+        notify(`Paper ${sideLabel} ${current.marketQuery} $${formatNotional(notional)}. See Positions.`);
+        flyOut(side);
+        return;
+      }
+      const id = (attempt.current += 1);
+      const stale = () => id !== attempt.current;
+      setSigning({ side, notional });
+      try {
+        const active = connection ?? (await connect());
+        if (!active || stale()) return;
+        if (PERP_EXECUTION === "live") {
+          const result = await placeDerivativeMarketOrder({
+            injectiveAddress: active.injectiveAddress,
+            marketQuery: current.marketQuery,
+            side,
+            notional,
+            maxNotional: setup.maxNotional,
+            leverage: setup.leverage,
+          });
+          notify(`${sideLabel} ${result.ticker} for $${formatNotional(result.notional)} sent, tx ${result.txHash.slice(0, 10)}…`);
+          void refreshPositions(result.injectiveAddress);
+        } else {
+          const signed = await signPerpOrder({
+            connection: active,
+            marketQuery: current.marketQuery,
+            marketLabel: current.marketLabel,
+            side,
+            notional,
+            maxNotional: setup.maxNotional,
+            leverage: setup.leverage,
+            displayPrice: perpDemoMark(current.marketQuery),
+          });
+          // Signed after Cancel: the user was told nothing was placed, so drop it.
+          if (stale()) return;
+          recordPosition(side, signed.notional, signed.signature);
+          notify(
+            `${sideLabel} ${current.marketQuery} $${formatNotional(signed.notional)} signed in Phantom. Demo fill, not broadcast.`,
+          );
+        }
+        if (!stale()) flyOut(side);
+      } catch (error) {
+        if (stale()) return;
+        notify(isUserRejectionError(error) ? "Signature rejected. Nothing was placed." : errorText(error, "Order failed"));
+      } finally {
+        if (!stale()) setSigning(null);
+      }
+    },
+    [connect, connection, current, flyOut, notify, recordPosition, refreshPositions, setup.leverage, setup.maxNotional],
+  );
+
+  const cancelSigning = () => {
+    attempt.current += 1;
+    setSigning(null);
+    notify("Cancelled. Nothing was placed.");
   };
+
+  const decide = useCallback(
+    (decision: SwipeDecision, notional: number) => {
+      if (!current || exit || signing || chatOpen) return;
+      if (decision === "skip") {
+        flyOut("skip");
+        return;
+      }
+      void execute(decision, notional);
+    },
+    [chatOpen, current, execute, exit, flyOut, signing],
+  );
 
   const closePosition = async (position: DerivativePosition) => {
     if (!wallet.address || closingKey) return false;
@@ -239,7 +324,7 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
   };
 
   /* ---------- keyboard: arrows decide, like the swipe ---------- */
-  const sheetOpen = Boolean(pending) || chatOpen;
+  const sheetOpen = chatOpen;
   useEffect(() => {
     if (view !== "deck" || sheetOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -256,7 +341,7 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [decide, sheetOpen, view]);
 
-  const locked = Boolean(exit) || sheetOpen;
+  const locked = Boolean(exit) || Boolean(signing) || sheetOpen;
 
   return (
     <div className="perp-screen" data-view={view}>
@@ -305,9 +390,19 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
       >
         {view === "deck" ? (
           <div className="perp-deck">
-            <p className="perp-deck-count">
-              {current ? `Signal ${deck.position + 1} of ${deck.total}` : `${deck.total} signals reviewed`}
-            </p>
+            {signing ? (
+              <p className="perp-deck-count" role="status">
+                Approve the {signing.side === "long" ? "Long" : "Short"} ${formatNotional(signing.notional)} order in
+                Phantom.{" "}
+                <button type="button" className="text-button" onClick={cancelSigning}>
+                  Cancel
+                </button>
+              </p>
+            ) : (
+              <p className="perp-deck-count">
+                {current ? `Signal ${deck.position + 1} of ${deck.total}` : `${deck.total} signals reviewed`}
+              </p>
+            )}
             <div className="perp-stage">
               {current ? (
                 <>
@@ -327,10 +422,10 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
                 </>
               ) : (
                 <div className="panel perp-cleared">
-                  <p className="perp-cleared-title">Deck cleared</p>
+                  <p className="perp-cleared-title">All signals reviewed</p>
                   <p className="empty-body">You went through every signal. Run the deck again for another pass.</p>
                   <button type="button" className="text-button perp-pane-action" onClick={deck.restart}>
-                    Run it again
+                    Start over
                   </button>
                 </div>
               )}
@@ -341,7 +436,7 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
           <>
           {paper.length ? (
             <div className="perp-pane">
-              <PerpPaperPositions positions={paper} onClose={closePaper} />
+              <PerpPaperPositions positions={paper} busyId={closingKey} onClose={(p, mark) => void closePaper(p, mark)} />
             </div>
           ) : null}
           {paperMode && paper.length ? null : (
@@ -373,27 +468,6 @@ export function PerpArena({ reducedMotion, hapticsEnabled, onBack }: PerpArenaPr
       <p className="perp-toast" role="status" aria-live="polite" data-visible={toast ? "true" : undefined}>
         {toast}
       </p>
-
-      {pending && current ? (
-        <TradeConfirmSheet
-          key={`${current.id}-${pending.side}`}
-          signal={current}
-          side={pending.side}
-          initialNotional={pending.notional}
-          maxNotional={setup.maxNotional}
-          leverage={setup.leverage}
-          connected={Boolean(wallet.address)}
-          paper={paperMode}
-          walletBusy={wallet.busy}
-          submitting={submitting}
-          error={orderError}
-          onConnect={() => void wallet.connect()}
-          onConfirm={(notional) => void confirmOrder(notional)}
-          onCancel={() => {
-            if (!submitting) setPending(null);
-          }}
-        />
-      ) : null}
 
       {chatOpen && current ? <SignalChatSheet signal={current} onClose={() => setChatOpen(false)} /> : null}
     </div>

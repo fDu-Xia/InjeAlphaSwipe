@@ -31,7 +31,7 @@ test("server-renders the Game Lobby home", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /class="lobby"/);
-  assert.match(html, /Choose your arena/);
+  assert.match(html, />Markets</);
   assert.match(html, /Total balance/);
   assert.match(html, />\s*Demo\s*</, "demo data must be labelled");
   assert.match(html, /Perp, 1 of 3 selected/, "Perp is selected by default");
@@ -71,28 +71,27 @@ test("server-renders the live signal feed at /signals", async () => {
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/i);
 });
 
-test("Perp arena wires the swipe deck to Phantom behind an in-app confirmation", async () => {
+test("Perp arena trades straight from the swipe and signs in Phantom without broadcasting", async () => {
   const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-  const [arena, card, ticket, data, lobby, setup] = await Promise.all([
+  const [arena, card, sign, data, lobby, setup] = await Promise.all([
     read("features/perp/PerpArena.tsx"),
     read("features/perp/components/SignalCard.tsx"),
-    read("features/perp/components/TradeConfirmSheet.tsx"),
+    read("lib/wallet-sign.ts"),
     read("features/perp/hooks/usePerpData.ts"),
     read("features/app/LobbyApp.tsx"),
     read("features/perp/components/PerpSetup.tsx"),
   ]);
   assert.match(lobby, /route\.mode === "perp"[\s\S]*<PerpArena/);
-  // The only order call sits behind the confirmation sheet's onConfirm.
+  // No confirmation sheet: a long/short swipe goes straight to execution.
+  assert.doesNotMatch(arena, /TradeConfirmSheet|setPending/);
+  assert.match(arena, /void execute\(decision, notional\)/);
+  // Demo default signs only; broadcast stays behind the "live" switch.
+  assert.match(arena, /const PERP_EXECUTION = "signed"/);
   assert.equal((arena.match(/placeDerivativeMarketOrder\(/g) ?? []).length, 1);
-  assert.match(arena, /onConfirm=\{\(notional\) => void confirmOrder\(notional\)\}/);
-  assert.match(arena, /setPending\(\{ side: decision, notional \}\)/);
+  assert.match(arena, /signPerpOrder\(/);
+  assert.doesNotMatch(sign, /broadcast\(|MsgBroadcaster|placeDerivativeMarketOrder/);
+  assert.match(sign, /signEip712TypedData|signBinaryOptionsOrder/);
   assert.doesNotMatch(card, /placeDerivativeMarketOrder|closeDerivativePosition/);
-  assert.match(ticket, /Approve in Phantom/);
-  assert.match(ticket, /Cancel/);
-  assert.match(ticket, /Leverage/);
-  assert.match(ticket, /Margin used/);
-  assert.match(ticket, /Fees/);
-  assert.match(ticket, /Real funds/);
   // Wallet safety carried over from /signals.
   assert.match(data, /localStorage\.removeItem\(LEGACY_PRIVATE_KEY_STORAGE_KEY\)/);
   assert.doesNotMatch(data + arena + setup, /localStorage\.getItem\(LEGACY|privateKey|seedPhrase|mnemonic/);

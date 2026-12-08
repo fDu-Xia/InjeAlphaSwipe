@@ -60,7 +60,7 @@ export function HomeScreen(props: HomeScreenProps) {
           onOpenStats={props.onOpenStats}
         />
       </div>
-      <h1 className="arena-heading">Choose your arena</h1>
+      <h1 className="arena-heading">Markets</h1>
       <div className="home-intro-b">
         <ArenaCarousel carousel={carousel} onEnter={enter} />
       </div>

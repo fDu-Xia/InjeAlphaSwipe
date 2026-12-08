@@ -9,15 +9,18 @@ const PRESETS = [5, 10, 25, 50];
 export const MEME_SLIPPAGE_PCT = 2;
 
 /**
- * Demo buy ticket. Confirming adds a paper position to the Bag at today's
- * price; no swap is built, no wallet is asked to sign.
+ * Buy ticket. Confirming asks Phantom to sign the order (demo: never broadcast,
+ * no funds move) and adds the position to the Bag; without Phantom it is paper.
  */
 export function BuySheet({
   token,
+  signing = false,
   onConfirm,
   onCancel,
 }: {
   token: MemeToken;
+  /** True while Phantom's signature request is open. */
+  signing?: boolean;
   onConfirm: (usd: number) => void;
   onCancel: () => void;
 }) {
@@ -30,7 +33,7 @@ export function BuySheet({
       <div className="ticket" data-side="long">
         <h2 className="ticket-title">Buy ${token.symbol}</h2>
         <p className="ticket-sub">
-          {token.name} on {token.dex}, Injective. Paper trade.
+          {token.name} on {token.dex}, Injective.
         </p>
 
         <div className="ticket-size">
@@ -79,15 +82,16 @@ export function BuySheet({
         </dl>
 
         <p className="ticket-risk">
-          Demo only: this records a paper position in your Bag. Meme tokens can lose most of their value in minutes.
+          Phantom asks you to sign this order. Demo: it is never broadcast and no funds move. Meme tokens can lose
+          most of their value in minutes.
         </p>
 
         <div className="ticket-actions">
           <button type="button" className="text-button" onClick={onCancel}>
             Cancel
           </button>
-          <button type="button" className="ticket-go" onClick={() => onConfirm(usd)}>
-            Paper buy ${usd}
+          <button type="button" className="ticket-go" disabled={signing} onClick={() => onConfirm(usd)}>
+            {signing ? "Approve in Phantom" : `Buy $${usd}`}
           </button>
         </div>
       </div>

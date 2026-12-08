@@ -2,7 +2,10 @@
 
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { hasPhantom, openInPhantom, phantomBlockedReason } from "@/lib/paper-trades";
+import { isUserRejectionError, signOrderTicket } from "@/lib/wallet-sign";
 import { AiChatSheet } from "../perp/components/AiChatSheet";
+import { usePhantomWallet } from "../perp/hooks/usePerpData";
 import { BuySheet } from "./components/BuySheet";
 import { MemeCard, type MemeDecision } from "./components/MemeCard";
 import { MemeDetail } from "./components/MemeDetail";
@@ -28,7 +31,16 @@ const VIEWS: { id: MemeView; label: string }[] = [
   { id: "bag", label: "Bag" },
 ];
 
-type BagEntry = { id: string; symbol: string; usd: number; entryPrice: number; tokens: number; at: number };
+type BagEntry = {
+  id: string;
+  symbol: string;
+  usd: number;
+  entryPrice: number;
+  tokens: number;
+  at: number;
+  /** Phantom signature of the buy (demo: never broadcast). Absent for paper buys. */
+  signature?: string;
+};
 const BAG_STORAGE_KEY = "alphaswipe.meme.bag.v1";
 
 function readBag(): BagEntry[] {
@@ -60,8 +72,9 @@ interface MemeArenaProps {
 
 /**
  * The Meme arena: KOL posts about Injective meme tokens as swipe cards.
- * Right buys (paper; the swipe distance is the spend), left passes, tap opens the
- * token's price curve. Only the chart's Buy button opens the ticket.
+ * Right buys (the swipe distance is the spend), left passes, tap opens the token's
+ * price curve. With Phantom, every buy and sell is signed there (demo: never
+ * broadcast); without it, trades are paper. Only the chart's Buy button opens a ticket.
  */
 export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaProps) {
   const [view, setView] = useState<MemeView>("feed");
@@ -129,8 +142,63 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
   const sheetOpen = Boolean(buying) || chatOpen;
   const locked = Boolean(exit) || sheetOpen;
 
-  const recordBuy = useCallback(
-    (token: MemeToken, usd: number) => {
+  const wallet = usePhantomWallet(notify);
+  const { connection, connect } = wallet;
+  const [signing, setSigning] = useState(false);
+  const attempt = useRef(0);
+
+  /**
+   * Asks Phantom to sign the ticket. Resolves to the signature, "" for paper mode
+   * (no wallet installed), or null when nothing should be recorded.
+   */
+  const signTicket = useCallback(
+    async (ticket: Parameters<typeof signOrderTicket>[1]): Promise<string | null> => {
+      if (!connection && openInPhantom()) {
+        notify("Opening Phantom to sign this trade…");
+        return null;
+      }
+      const blocked = connection ? "" : phantomBlockedReason();
+      if (blocked) {
+        notify(blocked);
+        return null;
+      }
+      if (!connection && !hasPhantom()) return "";
+      const id = (attempt.current += 1);
+      const stale = () => id !== attempt.current;
+      setSigning(true);
+      try {
+        const active = connection ?? (await connect());
+        if (!active || stale()) return null;
+        const signature = await signOrderTicket(active, ticket);
+        return stale() ? null : signature;
+      } catch (error) {
+        if (!stale()) {
+          notify(isUserRejectionError(error) ? "Signature rejected. Nothing was placed." : error instanceof Error ? error.message : "Signing failed");
+        }
+        return null;
+      } finally {
+        if (!stale()) setSigning(false);
+      }
+    },
+    [connect, connection, notify],
+  );
+
+  const cancelSigning = () => {
+    attempt.current += 1;
+    setSigning(false);
+    notify("Cancelled. Nothing was placed.");
+  };
+
+  const buy = useCallback(
+    async (token: MemeToken, usd: number): Promise<boolean> => {
+      const signature = await signTicket({
+        action: "Buy",
+        market: `${token.symbol} on ${token.dex}`,
+        side: "Buy",
+        amountUsd: usd,
+        price: token.priceUsd,
+      });
+      if (signature === null) return false;
       const entry: BagEntry = {
         id: `${token.symbol}-${Date.now()}`,
         symbol: token.symbol,
@@ -138,40 +206,67 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
         entryPrice: token.priceUsd,
         tokens: usd / token.priceUsd,
         at: Date.now(),
+        ...(signature ? { signature } : {}),
       };
       setBag((prev) => {
         const nextBag = [entry, ...prev];
         writeBag(nextBag);
         return nextBag;
       });
-      notify(`Paper bought ${formatTokens(entry.tokens)} ${entry.symbol} for $${usd}`);
+      notify(
+        signature
+          ? `Bought ${formatTokens(entry.tokens)} ${entry.symbol} for $${usd}, signed in Phantom. Demo fill.`
+          : `Paper bought ${formatTokens(entry.tokens)} ${entry.symbol} for $${usd}`,
+      );
+      return true;
     },
-    [notify],
+    [notify, signTicket],
   );
 
-  // A feed buy needs no ticket: the swipe already chose the spend.
+  // A feed buy needs no ticket: the swipe already chose the spend, Phantom confirms.
   const decide = useCallback(
     (decision: MemeDecision, usd: number) => {
-      if (!current || locked) return;
-      if (decision === "buy") recordBuy(current.token, usd);
-      flyOut(decision);
+      if (!current || locked || signing) return;
+      if (decision !== "buy") {
+        flyOut(decision);
+        return;
+      }
+      const token = current.token;
+      void buy(token, usd).then((done) => {
+        if (done) flyOut(decision);
+      });
     },
-    [current, flyOut, locked, recordBuy],
+    [buy, current, flyOut, locked, signing],
   );
 
   // The chart's Buy button still opens the ticket; buying there leaves the feed where it was.
   const confirmBuy = (usd: number) => {
-    if (!buying) return;
-    recordBuy(buying, usd);
-    setBuying(null);
+    if (!buying || signing) return;
+    const token = buying;
+    void buy(token, usd).then((done) => {
+      if (done) setBuying(null);
+    });
   };
 
-  const sell = (id: string) => {
+  const sell = async (id: string) => {
     const entry = bag.find((e) => e.id === id);
-    const nextBag = bag.filter((e) => e.id !== id);
-    setBag(nextBag);
-    writeBag(nextBag);
-    if (entry) notify(`Paper sold ${entry.symbol}`);
+    if (!entry || signing) return;
+    const token = getToken(entry.symbol);
+    const price = token?.priceUsd ?? entry.entryPrice;
+    const signature = await signTicket({
+      action: "Sell",
+      market: `${entry.symbol}${token ? ` on ${token.dex}` : ""}`,
+      side: "Sell",
+      amountUsd: entry.tokens * price,
+      price,
+    });
+    if (signature === null) return;
+    setBag((prev) => {
+      const nextBag = prev.filter((e) => e.id !== id);
+      writeBag(nextBag);
+      return nextBag;
+    });
+    notify(signature ? `Sold ${entry.symbol}, signed in Phantom. Demo fill.` : `Paper sold ${entry.symbol}`);
   };
 
   /* ---------- keyboard: arrows decide, like the swipe ---------- */
@@ -237,9 +332,18 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
           />
         ) : view === "feed" ? (
           <div className="perp-deck" role="tabpanel" id="meme-panel-feed" aria-labelledby="meme-tab-feed">
-            <p className="perp-deck-count">
-              {current ? `Post ${index + 1} of ${MEME_CALLS.length}` : `${MEME_CALLS.length} posts reviewed`}
-            </p>
+            {signing ? (
+              <p className="perp-deck-count" role="status">
+                Approve the order in Phantom.{" "}
+                <button type="button" className="text-button" onClick={cancelSigning}>
+                  Cancel
+                </button>
+              </p>
+            ) : (
+              <p className="perp-deck-count">
+                {current ? `Post ${index + 1} of ${MEME_CALLS.length}` : `${MEME_CALLS.length} posts reviewed`}
+              </p>
+            )}
             <div className="perp-stage">
               {current ? (
                 <>
@@ -249,7 +353,7 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
                     call={current}
                     spark={sparks.get(current.symbol) ?? []}
                     exit={exit}
-                    locked={locked}
+                    locked={locked || signing}
                     onOpen={() => setDetail(current.symbol)}
                     onLongPress={() => setChatOpen(true)}
                     hapticsEnabled={hapticsEnabled}
@@ -258,10 +362,10 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
                 </>
               ) : (
                 <div className="panel perp-cleared">
-                  <p className="perp-cleared-title">Feed cleared</p>
+                  <p className="perp-cleared-title">All posts reviewed</p>
                   <p className="empty-body">You read every post. Browse the Board or run the feed again.</p>
                   <button type="button" className="text-button perp-pane-action" onClick={() => setIndex(0)}>
-                    Run it again
+                    Start over
                   </button>
                 </div>
               )}
@@ -311,7 +415,7 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
                   return (
                     <li key={entry.id} className="panel perp-position" data-side="long">
                       <div className="perp-position-head">
-                        <span className="perp-side">Paper</span>
+                        <span className="perp-side">{entry.signature ? "Signed" : "Paper"}</span>
                         <span className="perp-position-name">
                           <span className="perp-ticker">${entry.symbol}</span>
                           <span className="perp-lev">{formatTokens(entry.tokens)} tokens</span>
@@ -342,8 +446,13 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
                         <button type="button" className="text-button" onClick={() => setDetail(entry.symbol)}>
                           Chart
                         </button>
-                        <button type="button" className="text-button" onClick={() => sell(entry.id)}>
-                          Paper sell
+                        <button
+                          type="button"
+                          className="text-button"
+                          disabled={signing}
+                          onClick={() => void sell(entry.id)}
+                        >
+                          {entry.signature ? "Sell" : "Paper sell"}
                         </button>
                       </div>
                     </li>
@@ -379,7 +488,18 @@ export function MemeArena({ reducedMotion, hapticsEnabled, onBack }: MemeArenaPr
         />
       ) : null}
 
-      {buying ? <BuySheet key={buying.symbol} token={buying} onConfirm={confirmBuy} onCancel={() => setBuying(null)} /> : null}
+      {buying ? (
+        <BuySheet
+          key={buying.symbol}
+          token={buying}
+          signing={signing}
+          onConfirm={confirmBuy}
+          onCancel={() => {
+            if (signing) cancelSigning();
+            setBuying(null);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

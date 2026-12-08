@@ -4,12 +4,17 @@ import { useEffect, useState } from "react";
 import { perpDemoMark, perpPaperPnl, type PerpPaperPosition } from "@/lib/paper-trades";
 import { formatNotional, formatPnl, formatPrice } from "../lib/perpMath";
 
-/** Paper perp positions (no wallet). The mark is a demo price that drifts every few seconds. */
+/**
+ * Demo perp positions: signed in Phantom (never broadcast) or paper (no wallet).
+ * The mark is a demo price that drifts every few seconds.
+ */
 export function PerpPaperPositions({
   positions,
+  busyId = "",
   onClose,
 }: {
   positions: PerpPaperPosition[];
+  busyId?: string;
   onClose: (position: PerpPaperPosition, mark: number) => void;
 }) {
   const [now, setNow] = useState(() => Date.now());
@@ -29,7 +34,9 @@ export function PerpPaperPositions({
               <span className="perp-side">{p.side === "long" ? "Long" : "Short"}</span>
               <span className="perp-position-name">
                 <span className="perp-ticker">{p.marketLabel}</span>
-                <span className="perp-lev">{p.leverage}x · paper trade</span>
+                <span className="perp-lev">
+                  {p.leverage}x · {p.signature ? "signed in Phantom, demo fill" : "paper trade"}
+                </span>
               </span>
               <span className="perp-position-pnl" data-direction={pnl < 0 ? "down" : "up"}>
                 {formatPnl(pnl)}
@@ -54,8 +61,13 @@ export function PerpPaperPositions({
               </div>
             </dl>
             <div className="perp-close-actions">
-              <button type="button" className="text-button" onClick={() => onClose(p, mark)}>
-                Paper close
+              <button
+                type="button"
+                className="text-button"
+                disabled={Boolean(busyId)}
+                onClick={() => onClose(p, mark)}
+              >
+                {busyId === p.id ? "Approve in Phantom" : p.signature ? "Close" : "Paper close"}
               </button>
             </div>
           </li>
