@@ -102,7 +102,7 @@ export function PositionsScreen() {
             })}
           </ul>
         ) : (
-          <EmptyState title="No open positions" body="Swipe in the Perp or Meme arena to open one." />
+          <EmptyState title="No open positions" body="Swipe right on a Perp or Meme card to open one." />
         )}
       </section>
 

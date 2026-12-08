@@ -17,7 +17,6 @@ import { MeScreen, PositionsScreen, StatsScreen } from "../screens/TabScreens";
 import { BottomNav } from "./BottomNav";
 import { HOME_ROUTE, isTabRoute, parseHash, routeToHash, type Route, type TabName } from "./routes";
 import "../home/lobby.css";
-import "../home/neon.css";
 
 /* ---------- hash router (history-backed so browser / Android back works) ---------- */
 
@@ -154,15 +153,6 @@ export function LobbyApp() {
       data-motion={reducedMotion ? "reduced" : "full"}
       data-paused={pageHidden ? "true" : undefined}
     >
-      {/* React hoists this into <head>; the faces only load where the lobby renders. */}
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      {/* App Router, not pages/_document: React 19 hoists this stylesheet link into <head>. */}
-      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bungee&family=Chivo:wght@400;700;900&family=Silkscreen:wght@400&display=swap"
-        precedence="default"
-      />
       <div className="lobby-column">
         <main className="lobby-main" data-route={route.name}>
           {route.name === "home" ? (

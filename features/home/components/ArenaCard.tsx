@@ -31,7 +31,7 @@ export function ArenaCard({ config, initialOffset, role, modeCount, cardRef, onC
   const position = `${config.index + 1} of ${modeCount}`;
   const label =
     role === "center"
-      ? `${config.label}, ${position}. ${config.headline}. Enter ${config.label} arena`
+      ? `${config.label}, ${position}. ${config.headline}. Open ${config.label}`
       : `Show ${config.label}, ${position}`;
 
   return (

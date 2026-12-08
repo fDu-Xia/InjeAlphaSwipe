@@ -19,17 +19,17 @@ export function ArenaPlaceholder({ mode, onBack }: { mode: ArenaMode; onBack: ()
           <ArrowLeft aria-hidden="true" />
         </button>
         <span className="arena-screen-count">
-          Arena {config.index + 1} of 3
+          Market {config.index + 1} of 3
         </span>
         <span className="demo-badge">Demo</span>
       </header>
 
       <div className="arena-screen-body">
-        <h1 className="arena-screen-title">{config.label} arena</h1>
+        <h1 className="arena-screen-title">{config.label}</h1>
         <p className="arena-screen-headline">{config.headline}</p>
         <p className="arena-screen-copy">{NEXT_UP[mode]}</p>
 
-        <section aria-label="How swiping works in this arena">
+        <section aria-label="How swiping works in this market">
           <ArenaVersus config={config} className="arena-screen-versus" />
         </section>
 

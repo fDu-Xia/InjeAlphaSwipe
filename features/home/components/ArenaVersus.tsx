@@ -2,8 +2,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ArenaConfig } from "../types";
 
 /**
- * The arena's one decision, set as two players: the left swipe in ember, the
- * right swipe in acid. Nothing is drawn; the mechanic is the picture.
+ * The market's one decision as a two-column quote: the left swipe and the right
+ * swipe, each in its market colour (set per mode in lobby.css).
  */
 export function ArenaVersus({ config, className = "" }: { config: ArenaConfig; className?: string }) {
   return (

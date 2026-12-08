@@ -42,7 +42,7 @@ export function ArenaCarousel({ carousel, onEnter }: ArenaCarouselProps) {
       className="arena-stage"
       role="group"
       aria-roledescription="carousel"
-      aria-label="Choose your arena. Use left and right arrow keys to switch modes."
+      aria-label="Choose a market. Use left and right arrow keys to switch."
       onPointerDown={carousel.onPointerDown}
       onKeyDown={onKeyDown}
     >

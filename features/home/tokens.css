@@ -1,76 +1,79 @@
 :root {
+  --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.2rem;
-  --text-xl: 1.44rem;
-  --text-2xl: 1.728rem;
-  --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem;
-  --text-display: 1.728rem;
-  --text-section: 1.2rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-display-s: 1.3125rem;
+  --text-display: 1.5rem;
+  --text-section: 1.125rem;
   --text-title: 1rem;
   --text-lead: 1rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-error: oklch(72% 0.15 27);
-  --color-success: oklch(76% 0.13 150);
-  --color-paper: oklch(14% 0.04 312);
-  --color-paper-2: oklch(18.5% 0.042 312);
-  --color-paper-3: oklch(23% 0.045 312);
-  --color-ink: oklch(95% 0.014 315);
-  --color-ink-2: oklch(87% 0.018 315);
-  --color-muted: oklch(71% 0.024 315);
-  --color-rule: oklch(34% 0.05 312);
-  --color-accent: oklch(66% 0.215 40);
-  --color-accent-2: oklch(88% 0.195 115);
-  --color-accent-ink: oklch(14% 0.04 312);
-  --color-focus: oklch(88% 0.195 115);
-  --color-crt-r: oklch(63% 0.24 25);
-  --color-crt-g: oklch(80% 0.25 140);
-  --color-crt-b: oklch(60% 0.24 265);
-  --color-crt-c: oklch(78% 0.14 200);
-  --color-shade: oklch(8% 0.02 315);
-  /* Role tokens: an accent used as text, and the hard offset shadow. In the dark
-     theme they are the accents themselves; the light theme deepens them. */
-  --color-accent-text: var(--color-accent);
-  --color-accent-2-text: var(--color-accent-2);
-  --color-pop: var(--color-accent-2);
-  --grille-shade: 22%;
-  --font-display: "Bungee", "Impact", sans-serif;
-  --font-body: "Chivo", ui-sans-serif, sans-serif;
-  --font-outlier: "Silkscreen", monospace;
-  --radius-card: 4px;
-  --radius-pill: 0;
-  --shadow-card: 6px 6px 0 var(--color-pop);
-  --tracking-display: 0;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.6, 0, 0.9, 0.4);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
+
+  /* Terminal, dark: near-black desk, hairline rules, one amber accent.
+     Market colours are roles, not decoration: up = long / YES / buy, down = short / NO / sell. */
+  --color-paper: #0a0b0d;
+  --color-paper-2: #111316;
+  --color-paper-3: #181b1f;
+  --color-ink: #eceae4;
+  --color-ink-2: #bdc1c7;
+  --color-muted: #868c95;
+  --color-rule: #262a30;
+  --color-rule-strong: #3a3f47;
+  --color-accent: #ff8a00;
+  --color-accent-text: #ff9d2e;
+  --color-accent-ink: #0a0b0d;
+  --color-up: #2fbf71;
+  --color-down: #f2554b;
+  --color-up-fill: #157a45;
+  --color-down-fill: #b8322a;
+  --color-fill-ink: #ffffff;
+  --color-success: var(--color-up);
+  --color-error: var(--color-down);
+  --color-focus: #ff9d2e;
+  --color-shade: #000000;
+  /* Legacy role names still read by arena CSS; both resolve to the single accent / ink. */
+  --color-accent-2: var(--color-accent);
+  --color-accent-2-text: var(--color-ink);
+  --color-pop: transparent;
+
+  --font-body: "IBM Plex Sans", ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: var(--font-outlier);
+  --font-headline: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --radius-card: 2px;
+  --radius-pill: 2px;
+  --shadow-card: none;
+  --tracking-display: -0.01em;
+  --tracking-label: 0.08em;
 }
 
-/* Arcade, daylight: the cabinet manual. Cream paper, purple-black ink; ember and
-   acid stay as fills (dark ink sits on both), and darken where they become text.
-   Hard shadows go to ink, since acid on cream has no edge. Set by LobbyApp (and the
-   pre-paint script in app/layout.tsx) as <html data-theme="light">. */
+/* Terminal, daylight: newsprint. White cards on a neutral paper desk, black ink;
+   amber and the market colours deepen where they become text. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-paper: oklch(97% 0.014 90);
-  --color-paper-2: oklch(93.5% 0.02 88);
-  --color-paper-3: oklch(89.5% 0.026 86);
-  --color-ink: oklch(22% 0.06 312);
-  --color-ink-2: oklch(33% 0.05 312);
-  --color-muted: oklch(47% 0.04 312);
-  --color-rule: oklch(80% 0.035 312);
-  --color-accent: oklch(66% 0.215 40);
-  --color-accent-2: oklch(88% 0.195 115);
-  --color-accent-ink: oklch(18% 0.05 312);
-  --color-accent-text: oklch(54% 0.2 38);
-  --color-accent-2-text: oklch(48% 0.13 135);
-  --color-pop: oklch(22% 0.06 312);
-  --color-focus: oklch(50% 0.22 290);
-  --color-success: oklch(50% 0.14 150);
-  --color-error: oklch(53% 0.2 27);
-  --color-shade: oklch(25% 0.05 312);
-  --grille-shade: 7%;
+  --color-paper: #f4f4f1;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #ebebe7;
+  --color-ink: #121316;
+  --color-ink-2: #3b3f45;
+  --color-muted: #686d75;
+  --color-rule: #d9d9d3;
+  --color-rule-strong: #b9b9b2;
+  --color-accent: #e07800;
+  --color-accent-text: #a35200;
+  --color-accent-ink: #121316;
+  --color-up: #0b7a3e;
+  --color-down: #c42f27;
+  --color-focus: #a35200;
+  --color-shade: #121316;
 }
 :root:not([data-theme="light"]) {
   color-scheme: dark;
@@ -104,11 +107,11 @@
   --z-toast: 500;
   --z-tooltip: 600;
   --rule-hair: 1px;
-  --rule-bar: 2px;
-  --display-weight: 400;
+  --rule-bar: 1px;
+  --display-weight: 600;
   /* lobby additions */
-  --text-figure: 2.5rem;
-  --nav-h: 64px;
+  --text-figure: 2rem;
+  --nav-h: 56px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
