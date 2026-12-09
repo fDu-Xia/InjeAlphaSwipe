@@ -2,6 +2,7 @@
 
 import { LoaderCircle, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { ChatMarkdown } from "./ChatMarkdown";
 import { Sheet } from "./Sheet";
 
 type ChatMessage = { id: string; role: "assistant" | "user"; text: string };
@@ -83,9 +84,9 @@ export function AiChatSheet({ topicId, subject, subtitle, intro, prompts, reques
 
       <div className="aichat-log" ref={listRef} aria-live="polite">
         {messages.map((message) => (
-          <p className="aichat-message" data-role={message.role} key={message.id}>
-            {message.text}
-          </p>
+          <div className="aichat-message" data-role={message.role} key={message.id}>
+            {message.role === "assistant" ? <ChatMarkdown text={message.text} /> : message.text}
+          </div>
         ))}
         {busy ? (
           <p className="aichat-message" data-role="assistant" data-thinking>
