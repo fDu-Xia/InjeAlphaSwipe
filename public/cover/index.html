@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AlphaSwipe — Trade the news in one swipe</title>
+<meta name="description" content="AlphaSwipe turns market news into swipeable trading cards across Perp, Prediction and Meme markets on Injective." />
+<link rel="icon" href="/favicon.svg" />
+<link rel="canonical" href="https://alpha.leanmarkwww.host/cover/index.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f7f6f2;
+    --rule: #e6e3dc;
+    --rule-strong: #cfcbc2;
+    --ink: #16150f;
+    --muted: #6f6b62;
+    --amber: #d97706;
+    --up: #15803d;
+    --down: #c62828;
+    --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --serif: "Source Serif 4", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: hidden; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(217, 119, 6, 0.10), transparent 60%),
+      linear-gradient(var(--bg), var(--bg));
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: 0.7;
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%);
+    pointer-events: none;
+  }
+
+  /* ticker */
+  .ticker {
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+    white-space: nowrap;
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .ticker-track { display: inline-flex; gap: 40px; padding: 12px 0; animation: tick 40s linear infinite; }
+  .ticker b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  body { display: flex; flex-direction: column; }
+  .wrap { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; padding: 0 clamp(24px, 5vw, 96px); }
+  .hero { flex: 1; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.14em; font-size: 14px; }
+  .brand i { width: 12px; height: 12px; background: var(--amber); display: inline-block; }
+  .tag {
+    font: 500 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--amber); border: 1px solid var(--amber); padding: 6px 8px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: center;
+    padding: clamp(16px, 3vh, 40px) 0 clamp(24px, 4vh, 56px);
+  }
+  .kicker {
+    font: 600 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .kicker::after { content: ""; height: 1px; width: 64px; background: var(--amber); opacity: 0.6; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(56px, 8.4vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 20px 0 0;
+  }
+  h1 span { color: var(--amber); }
+  .lede {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.25;
+    margin: 24px 0 0;
+    max-width: 30ch;
+  }
+  .sub { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 18px 0 0; max-width: 46ch; }
+
+  .arenas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 36px; border: 1px solid var(--rule); background: rgba(255, 255, 255, 0.85); }
+  .arena { padding: 16px; border-left: 1px solid var(--rule); }
+  .arena:first-child { border-left: 0; }
+  .arena .n { font: 500 11px/1 var(--mono); color: var(--muted); letter-spacing: 0.1em; }
+  .arena .t { font: 700 13px/1 var(--sans); letter-spacing: 0.14em; margin-top: 10px; color: var(--amber); }
+  .arena .d { font-size: 14px; line-height: 1.4; margin-top: 8px; color: var(--ink); }
+
+  .credits { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-end; }
+  .credits .label { font: 600 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .devs { display: flex; gap: 12px; margin-top: 12px; }
+  .dev { display: flex; align-items: center; gap: 10px; border: 1px solid var(--rule-strong); padding: 8px 14px 8px 8px; background: var(--panel); }
+  .dev .av { width: 32px; height: 32px; display: grid; place-items: center; background: var(--amber); color: #fff; font: 700 13px/1 var(--mono); }
+  .dev .nm { font-weight: 600; font-size: 16px; }
+  .built { font: 500 13px/1.4 var(--mono); color: var(--muted); }
+  .built b { color: var(--ink); font-weight: 600; }
+
+  /* phones */
+  .stage { position: relative; height: min(70vh, 740px); min-height: 460px; }
+  .phone {
+    position: absolute;
+    width: 270px;
+    aspect-ratio: 390 / 844;
+    border-radius: 34px;
+    padding: 9px;
+    background: #1b1b1e;
+    border: 1px solid #2a2a2e;
+    box-shadow: 0 40px 80px rgba(40, 30, 10, 0.22), 0 12px 24px rgba(40, 30, 10, 0.10);
+  }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
+  .phone { width: min(16vw, 28vh, 290px); }
+  .phone.p1 { left: 50%; top: 2%; transform: translateX(-50%); z-index: 3; width: min(19vw, 33vh, 340px); }
+  .phone.p2 { left: 4%; top: 9%; transform: rotate(-7deg); z-index: 2; opacity: 0.9; }
+  .phone.p3 { right: 4%; top: 9%; transform: rotate(7deg); z-index: 1; opacity: 0.9; }
+  .glow { position: absolute; left: 50%; top: 45%; width: 420px; height: 420px; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(217,119,6,0.18), transparent 65%); filter: blur(10px); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    padding: 22px 0 32px;
+    font: 500 12px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.04em;
+  }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--amber); }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; }
+    .stage { height: 540px; min-height: 0; }
+    .phone { width: 220px; } .phone.p1 { width: 250px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .arenas { grid-template-columns: 1fr; }
+    .arena { border-left: 0; border-top: 1px solid var(--rule); }
+    .arena:first-child { border-top: 0; }
+    .stage { height: 460px; min-height: 0; margin: 0 -16px; overflow: hidden; }
+    .phone { width: 170px; border-radius: 26px; padding: 7px; } .phone img { border-radius: 20px; }
+    .phone.p1 { width: 210px; }
+    .phone.p2 { left: -6%; } .phone.p3 { right: -6%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+</style>
+</head>
+<body>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>BTC-PERP</b>47,399.21 <span class="up">+0.22%</span></span>
+      <span><b>FED DEC</b>25 BPS HIKE · 94% YES</span>
+      <span><b>$SHROOM</b>0.004417 <span class="up">+42.7%</span></span>
+      <span><b>ETH-PERP</b>LIVE ON INJECTIVE</span>
+      <span><b>$KIRA</b>0.004102 <span class="down">−6.3%</span></span>
+      <span><b>SIGNAL</b>NEUTRAL · 56%</span>
+      <span><b>BTC-PERP</b>47,399.21 <span class="up">+0.22%</span></span>
+      <span><b>FED DEC</b>25 BPS HIKE · 94% YES</span>
+      <span><b>$SHROOM</b>0.004417 <span class="up">+42.7%</span></span>
+      <span><b>ETH-PERP</b>LIVE ON INJECTIVE</span>
+      <span><b>$KIRA</b>0.004102 <span class="down">−6.3%</span></span>
+      <span><b>SIGNAL</b>NEUTRAL · 56%</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><i></i>ALPHASWIPE</div>
+      <div class="tag">Built on Injective</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">Project cover</div>
+        <h1>Alpha<span>Swipe</span></h1>
+        <p class="lede">Trade the news in one swipe.</p>
+        <p class="sub">Real market news becomes a card. Read the story, ask the AI analyst, and decide — long, short, yes, no or buy — with every order signed in your own wallet.</p>
+
+        <div class="arenas">
+          <div class="arena"><div class="n">01</div><div class="t">PERP</div><div class="d">News signals on perpetual futures</div></div>
+          <div class="arena"><div class="n">02</div><div class="t">PREDICTION</div><div class="d">Real-world events with live odds</div></div>
+          <div class="arena"><div class="n">03</div><div class="t">MEME</div><div class="d">Trader calls next to the live chart</div></div>
+        </div>
+
+        <div class="credits">
+          <div>
+            <div class="label">Developers</div>
+            <div class="devs">
+              <div class="dev"><span class="av">EZ</span><span class="nm">Eric Z</span></div>
+              <div class="dev"><span class="av">D</span><span class="nm">Desmond</span></div>
+            </div>
+          </div>
+          <div class="built">Injective Mainnet<br /><b>Phantom</b> signing · <b>Signal AI</b></div>
+        </div>
+      </div>
+
+      <div class="stage" aria-label="App screenshots">
+        <div class="glow"></div>
+        <div class="phone p2"><img src="/cover/lobby-light.png" alt="AlphaSwipe lobby" /></div>
+        <div class="phone p3"><img src="/cover/prediction-light.png" alt="Prediction arena" /></div>
+        <div class="phone p1"><img src="/cover/perp-light.png" alt="Perp arena news card" /></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 AlphaSwipe · Eric Z &amp; Desmond</span>
+      <span>Try it live → <a href="https://alpha.leanmarkwww.host/">alpha.leanmarkwww.host</a></span>
+    </footer>
+  </div>
+</body>
+</html>
